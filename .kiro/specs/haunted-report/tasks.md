@@ -299,3 +299,8 @@ Add a `haunt` subcommand that produces a self-contained HTML audit report. Work 
   ]
 }
 ```
+
+- [x] 15. Keep a long report navigable (Requirement 13, 2026-12-04)
+  - [x] 15.1 Red tests first in `tests/test_haunt_navigation.py` (13.1–13.4)
+  - [x] 15.2 Collapsed feature groups, jump list, Back to top link, headstone CSS in `revenant/application/haunt.py`
+  - _Requirements: 13.1, 13.2, 13.3, 13.4_

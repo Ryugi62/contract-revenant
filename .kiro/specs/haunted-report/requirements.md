@@ -161,3 +161,14 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 2. THE HauntAdapter (in `revenant/adapters/`) SHALL NOT import from `revenant.application.haunt` or `revenant.cli`.
 3. THE CLI (`revenant/cli.py`) SHALL be the only module that calls both HauntAdapter and HauntRenderer, wires the data, and writes the output file.
 4. THE existing `test_purity.py` suite SHALL continue to pass after the haunted-report implementation is added, confirming that `revenant/domain/` contains no new I/O imports.
+
+### Requirement 13: A long report stays navigable
+
+**User Story:** As a developer opening a report with ~100 ghosts, I want the page to stay a few screens long and every section one tap away, so that I reach the exorcise guide without scrolling past every tombstone. (Added 2026-12-04 after a walk-through measured the haunted report of this repo at 17.7 phone screens.)
+
+#### Acceptance Criteria
+
+1. THE HauntRenderer SHALL render each feature group of the graveyard as a `<details>` element, collapsed by default, whose `<summary>` reads "<feature> — K ghosts" (K = ghosts in that feature).
+2. THE HauntRenderer SHALL render, directly after the HeroLine section, a jump list with one in-page link each to the Graveyard, Candles, Drift Curve and How to Exorcise Ghosts sections.
+3. THE HauntRenderer SHALL render a "Back to top" link (`href="#top"`, `aria-label="Back to top"`) fixed to the bottom-right corner of the viewport, working without JavaScript.
+4. THE HauntRenderer SHALL draw each tombstone as a headstone — rounded top corners and square bottom corners — and lay tombstones out in a responsive grid.
