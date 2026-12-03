@@ -190,7 +190,7 @@ def _render_hero(data: HauntData) -> str:
     return f"""
 <section class="hero">
     <p class="hero-line">{g} of {n} acceptance criteria are ghosts ({pct}%)</p>
-    <p class="test-count">{data.test_count} tests found</p>
+    <p class="test-count">{data.test_count} test files scanned</p>
 </section>
 """
 

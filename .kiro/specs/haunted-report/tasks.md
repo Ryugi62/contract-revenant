@@ -256,7 +256,7 @@ Add a `haunt` subcommand that produces a self-contained HTML audit report. Work 
 - [x] 15. Final checkpoint — ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 16. Reword the test-count line to "T test files scanned"
+- [x] 16. Reword the test-count line to "T test files scanned"
   - Update the renderer and its tests so the line under the HeroLine reads "T test files scanned".
   - _Requirements: 3.3_
 

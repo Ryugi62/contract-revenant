@@ -229,7 +229,7 @@ def test_hero_line_basic():
 def test_hero_test_count():
     from revenant.application.haunt import render_haunt_report
     result = render_haunt_report(_minimal_haunt_data())
-    assert "5 tests found" in result
+    assert "5 test files scanned" in result
 
 
 def test_hero_zero_criteria():
@@ -325,7 +325,7 @@ def test_pbt_test_count_display(t):
         drift_data=[],
     )
     result = render_haunt_report(data)
-    assert f"{t} tests found" in result
+    assert f"{t} test files scanned" in result
 
 
 # ---------------------------------------------------------------------------
