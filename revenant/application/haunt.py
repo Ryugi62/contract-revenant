@@ -332,7 +332,7 @@ def _render_exorcise_guide() -> str:
             </ul>
         </li>
         <li>Add those tags to an existing test that already checks the criterion (never tag a test that doesn't verify it).</li>
-        <li>Use the Exorcise Ghosts button in the Kiro panel to let the agent help you.</li>
+        <li>Let Kiro do it: the <strong>Ghost guard</strong> hook runs after every spec task, or type <code>#exorcise</code> in Kiro chat to exorcise on demand.</li>
     </ol>
     <p>After tagging, rerun <code>python3 -m revenant kiro .</code> to verify the ghosts are gone.</p>
 </section>

@@ -116,7 +116,7 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 #### Acceptance Criteria
 
 1. THE HauntRenderer SHALL render a visually distinct box containing the exorcise guide after the drift curve section.
-2. THE HauntRenderer SHALL include in the guide box the instruction: add `Validates: Requirements <criterion_id>` and `Feature: <feature_name>` tags to a test that genuinely checks the criterion, or run the Exorcise hook.
+2. THE HauntRenderer SHALL include in the guide box the instruction: add `Validates: Requirements <criterion_id>` and `Feature: <feature_name>` tags to a test that genuinely checks the criterion, or let Kiro do it — the `PostTaskExec` Ghost guard hook after each spec task, or `#exorcise` (manual steering file) in chat on demand. The guide SHALL NOT mention a manual hook button (Kiro 1.4 has none). (Revised 2026-12-03.)
 3. THE HauntRenderer SHALL render the guide box using the accent colour `#7c5cbf` as a border or highlight, distinguishing it from the surface colour `#1a1d26`.
 
 ### Requirement 9: HauntRenderer is a pure function

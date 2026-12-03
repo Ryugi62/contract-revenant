@@ -530,3 +530,15 @@ def test_exorcise_guide_accent_colour():
     result = render_haunt_report(_minimal_haunt_data())
     # Accent colour should appear near the guide box styles
     assert "#7c5cbf" in result
+
+
+def test_exorcise_guide_points_to_real_kiro_mechanisms():
+    # Feature: haunted-report
+    # Validates: Requirements 8.2
+    # Kiro 1.4 has no manual hook button; the guide must name the PostTaskExec
+    # Ghost guard hook and the #exorcise steering file, not a nonexistent button.
+    from revenant.application.haunt import render_haunt_report
+    result = render_haunt_report(_minimal_haunt_data())
+    assert "Exorcise Ghosts button" not in result
+    assert "#exorcise" in result
+    assert "Ghost guard" in result
