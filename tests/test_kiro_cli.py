@@ -34,6 +34,65 @@ def test_bad_path_exits_2():
     assert result.returncode == 2
 
 
+# Feature: kiro-spec-audit, Property 4
+# Validates: Requirements 4.7
+def test_max_ghost_pct_above_threshold_exits_1():
+    """When ghost% > P, exit 1 and still print summary line."""
+    result = subprocess.run(
+        [sys.executable, "-m", "revenant", "kiro", str(REPO_ROOT), "--max-ghost-pct", "10"],
+        capture_output=True,
+        text=True,
+    )
+    # Repository has ~90%+ ghosts, so 10% threshold should trigger exit 1
+    assert result.returncode == 1, f"Expected exit 1 when ghost% > threshold. stderr: {result.stderr}"
+    
+    # Summary line should still be printed
+    lines = result.stdout.splitlines()
+    assert len(lines) > 0, "Expected output even when exit code is 1"
+    first_line = lines[0]
+    assert re.match(r"\d+ of \d+ acceptance criteria are ghosts \(\d+\.\d+%\)", first_line), (
+        f"First line did not match expected format: {first_line!r}"
+    )
+
+
+def test_max_ghost_pct_at_threshold_exits_0():
+    """When ghost% = P, exit 0 and print summary line."""
+    result = subprocess.run(
+        [sys.executable, "-m", "revenant", "kiro", str(REPO_ROOT), "--max-ghost-pct", "100"],
+        capture_output=True,
+        text=True,
+    )
+    # 100% threshold should allow any ghost percentage through
+    assert result.returncode == 0, f"Expected exit 0 when ghost% <= threshold. stderr: {result.stderr}"
+    
+    # Summary line should still be printed
+    lines = result.stdout.splitlines()
+    assert len(lines) > 0, "Expected output"
+    first_line = lines[0]
+    assert re.match(r"\d+ of \d+ acceptance criteria are ghosts \(\d+\.\d+%\)", first_line), (
+        f"First line did not match expected format: {first_line!r}"
+    )
+
+
+def test_max_ghost_pct_below_threshold_exits_0():
+    """When ghost% < P, exit 0 and print summary line."""
+    result = subprocess.run(
+        [sys.executable, "-m", "revenant", "kiro", str(REPO_ROOT), "--max-ghost-pct", "95"],
+        capture_output=True,
+        text=True,
+    )
+    # Repository has ~93.8% ghosts, so 95% threshold should allow it through
+    assert result.returncode == 0, f"Expected exit 0 when ghost% < threshold. stderr: {result.stderr}"
+    
+    # Summary line should still be printed
+    lines = result.stdout.splitlines()
+    assert len(lines) > 0, "Expected output"
+    first_line = lines[0]
+    assert re.match(r"\d+ of \d+ acceptance criteria are ghosts \(\d+\.\d+%\)", first_line), (
+        f"First line did not match expected format: {first_line!r}"
+    )
+
+
 # Self-audit result (Task 9.4):
 # Running `python3 -m revenant kiro .` from the repo root produced:
 #   45 of 48 acceptance criteria are ghosts (93.8%)

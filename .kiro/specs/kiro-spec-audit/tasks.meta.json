@@ -1,0 +1,53 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "10. Add the `--max-ghost-pct` CI gate to the `kiro` command": [
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281559266
+      },
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281823503
+      }
+    ],
+    "10.1 Write a failing CLI test: ghost% above P exits 1, at or below P exits 0, summary line still printed.": [
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281563320
+      },
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281645423
+      }
+    ],
+    "10.2 Implement `--max-ghost-pct` in `kiro_main`.": [
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281689101
+      },
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281742017
+      }
+    ],
+    "10.3 Run the full suite.": [
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281779508
+      },
+      {
+        "executionId": "9bad1317-4759-42b7-99e8-1cee166ea8fa",
+        "chatSessionId": "sess_8f0df420-7c28-4361-8f83-e56571e482a0",
+        "timestamp": 1796281823479
+      }
+    ]
+  }
+}

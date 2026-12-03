@@ -102,6 +102,8 @@ def kiro_main(argv=None) -> int:
     ap.add_argument("--tests", nargs="+", metavar="DIR", help="Test directories (default: auto-discover)")
     ap.add_argument("--loose", action="store_true", help="Use substring matching instead of word boundaries")
     ap.add_argument("--list", action="store_true", help="Print ghost/expired contract names")
+    ap.add_argument("--max-ghost-pct", type=float, default=None, metavar="P",
+                    help="Exit 1 if ghost%% > P (CI gate)")
     a = ap.parse_args(argv)
 
     repo = Path(a.repo).resolve()
@@ -167,6 +169,9 @@ def kiro_main(argv=None) -> int:
         for name in rep.expired_names:
             print(name)
 
+    # CI gate: exit 1 if ghost% > max_ghost_pct
+    if a.max_ghost_pct is not None and pct > a.max_ghost_pct:
+        return 1
     return 0
 
 
