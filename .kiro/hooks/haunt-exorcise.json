@@ -3,7 +3,7 @@
   "hooks": [
     {
       "name": "Exorcise Ghost Criteria",
-      "trigger": "ManualButton",
+      "trigger": "Manual",
       "matcher": "",
       "action": {
         "type": "agent",
