@@ -190,7 +190,7 @@ def test_render_all_palette_colours():
     from revenant.application.haunt import render_haunt_report
     result = render_haunt_report(_minimal_haunt_data())
     for colour in ["#0d0f14", "#1a1d26", "#2e3245", "#c8cdd8",
-                   "#e8ecf4", "#7c5cbf", "#9e6b4a", "#5a8a6e"]:
+                   "#e8ecf4", "#7c5cbf", "#9e6b4a", "#e0b04a"]:
         assert colour in result, f"Missing palette colour {colour}"
 
 
@@ -475,7 +475,7 @@ def test_svg_ghost_colour():
 def test_svg_expired_colour():
     from revenant.application.haunt import render_haunt_report
     result = render_haunt_report(_HauntData_with(drift_data=_make_drift_data(5)))
-    assert '#5a8a6e' in result
+    assert '#e0b04a' in result
 
 
 def test_svg_axes_present():

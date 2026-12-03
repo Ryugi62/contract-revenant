@@ -156,6 +156,8 @@ class HauntAdapter:
                     feature = req_path.split("/")[-2]  # .kiro/specs/<feature>/requirements.md
                     content = _git_file_content(self.repo, commit_hash, req_path)
                     file_mtime = _git_file_mtime(self.repo, commit_hash, req_path)
+                    # Requirement 14.1: per-line change times at this commit, the same rule as the report.
+                    line_times = _blame_times(self.repo, commit_hash, req_path)
                     lines = content.splitlines()
 
                     seen: set = set()
@@ -172,7 +174,7 @@ class HauntAdapter:
                                 full_id = f"{feature}#{crit_id}"
                                 if full_id not in seen:
                                     seen.add(full_id)
-                                    contracts.append(Contract(name=full_id, changed_at=file_mtime))
+                                    contracts.append(Contract(name=full_id, changed_at=line_times.get(i, file_mtime)))
                                 continue
                         fa = _FORMAT_A.match(line)
                         if fa:
@@ -180,7 +182,7 @@ class HauntAdapter:
                             full_id = f"{feature}#{crit_id}"
                             if full_id not in seen:
                                 seen.add(full_id)
-                                contracts.append(Contract(name=full_id, changed_at=file_mtime))
+                                contracts.append(Contract(name=full_id, changed_at=line_times.get(i, file_mtime)))
 
                 # Load tests
                 test_files: List[TestFile] = []
@@ -253,3 +255,23 @@ class HauntAdapter:
             test_count=len(tests),
             drift_data=drift_data,
         )
+
+
+def _blame_times(repo: Path, commit_hash: str, path: str) -> Dict[int, float]:
+    """Map line number -> committer time via one `git blame --line-porcelain <commit> -- <path>`."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo), "blame", "--line-porcelain", commit_hash, "--", path],
+            capture_output=True, text=True, check=True, timeout=30,
+        ).stdout
+    except (subprocess.SubprocessError, OSError):
+        return {}
+    times: Dict[int, float] = {}
+    lineno = None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and len(parts[0]) == 40 and all(c in "0123456789abcdef" for c in parts[0]):
+            lineno = int(parts[2])
+        elif line.startswith("committer-time ") and lineno is not None:
+            times[lineno] = float(line.split()[1])
+    return times

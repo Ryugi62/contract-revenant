@@ -27,7 +27,7 @@ inclusion: always
 - Heading text: `#e8ecf4` (near-white)
 - **Accent**: `#7c5cbf` (muted violet — primary action, links, highlights)
 - Ghost indicator: `#9e6b4a` (dusty amber)
-- Expired indicator: `#5a8a6e` (moss green)
+- Expired indicator: `#e0b04a` (candle flame — revised 2026-12-04; moss green read as "trusted")
 - Never use pure white (`#ffffff`) as a text colour on dark backgrounds — it blows contrast for dark-adapted eyes.
 
 ## SVG / chart rules

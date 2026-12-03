@@ -256,7 +256,7 @@ Inline `<style>` block structured in sections:
     --color-heading: #e8ecf4;
     --color-accent: #7c5cbf;
     --color-ghost: #9e6b4a;
-    --color-expired: #5a8a6e;
+    --color-expired: #e0b04a;
 }
 
 body {
@@ -287,7 +287,7 @@ body {
 **SVG Chart Generation**
 
 Inline SVG for drift curve:
-- Two `<polyline>` elements: one for ghost count (#9e6b4a), one for expired count (#5a8a6e)
+- Two `<polyline>` elements: one for ghost count (#9e6b4a), one for expired count (#e0b04a)
 - Axes rendered as `<line>` elements
 - Labels as `<text>` elements with contrast-compliant fill color
 - ViewBox sized to data range
@@ -306,7 +306,7 @@ SVG structure:
     
     <!-- Data lines -->
     <polyline points="..." fill="none" stroke="#9e6b4a" stroke-width="2"/>
-    <polyline points="..." fill="none" stroke="#5a8a6e" stroke-width="2"/>
+    <polyline points="..." fill="none" stroke="#e0b04a" stroke-width="2"/>
     
     <!-- Axis labels -->
     <text x="400" y="380" fill="#c8cdd8" text-anchor="middle">Commits</text>
@@ -315,7 +315,7 @@ SVG structure:
     <!-- Legend -->
     <circle cx="600" cy="30" r="5" fill="#9e6b4a"/>
     <text x="610" y="35" fill="#c8cdd8">Ghosts</text>
-    <circle cx="680" cy="30" r="5" fill="#5a8a6e"/>
+    <circle cx="680" cy="30" r="5" fill="#e0b04a"/>
     <text x="690" y="35" fill="#c8cdd8">Expired</text>
 </svg>
 ```
@@ -732,7 +732,7 @@ No new external dependencies required:
 
 ### Property 5: Color palette consistency
 
-*For any* input, the output CSS SHALL contain all eight specified color values: `#0d0f14`, `#1a1d26`, `#2e3245`, `#c8cdd8`, `#e8ecf4`, `#7c5cbf`, `#9e6b4a`, `#5a8a6e`.
+*For any* input, the output CSS SHALL contain all eight specified color values: `#0d0f14`, `#1a1d26`, `#2e3245`, `#c8cdd8`, `#e8ecf4`, `#7c5cbf`, `#9e6b4a`, `#e0b04a`.
 
 **Validates: Requirements 2.4**
 
@@ -840,7 +840,7 @@ No new external dependencies required:
 
 ### Property 23: Drift curve color coding
 
-*For any* drift curve data, the SVG SHALL use color `#9e6b4a` for the ghost line and `#5a8a6e` for the expired line.
+*For any* drift curve data, the SVG SHALL use color `#9e6b4a` for the ghost line and `#e0b04a` for the expired line.
 
 **Validates: Requirements 7.2**
 

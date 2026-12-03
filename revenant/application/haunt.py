@@ -64,7 +64,7 @@ def _render_css() -> str:
     --color-heading: #e8ecf4;
     --color-accent: #7c5cbf;
     --color-ghost: #9e6b4a;
-    --color-expired: #5a8a6e;
+    --color-expired: #e0b04a;  /* candle flame, 9.5:1 on --color-bg (Requirement 14.6) */
 }
 
 * {
@@ -172,7 +172,7 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 20px;
-    margin: -1rem 0 2rem;
+    margin: 0 0 2rem;
 }
 
 a {
@@ -223,6 +223,68 @@ a {
     margin-top: 0;
 }
 
+details.more {
+    margin-top: 0.5rem;
+    text-align: left;
+}
+
+details.more summary {
+    cursor: pointer;
+    color: #b9a3e8;
+    font-weight: normal;
+    font-size: 0.85rem;
+}
+
+.run-cta {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+}
+
+.cta {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cta:hover, .cta:focus-visible {
+    background-color: #6a4aab;
+}
+
+footer {
+    margin-top: 2rem;
+    padding: 1.5rem 0 4rem;
+    border-top: 1px solid var(--color-border);
+}
+
+footer code {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    background-color: var(--color-surface);
+    overflow-x: auto;
+}
+
+.to-top:hover, .to-top:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-heading);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+    section {
+        padding: 1rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         animation: none !important;
@@ -230,6 +292,21 @@ a {
     }
 }
 """
+
+
+def _numeric_key(crit_id: str):
+    """Order 'f#1.6' < 'f#2.1' < 'f#10.1' (Requirement 14.4)."""
+    tail = crit_id.split("#")[-1]
+    return tuple(int(x) if x.isdigit() else 0 for x in tail.split("."))
+
+
+def _epitaph(text: str) -> str:
+    """Truncated text, plus the full text behind 'Read all' when cut (Requirement 14.3)."""
+    short = html_escape(truncate_text(text))
+    out = f'<span class="criterion-text">{short}</span>'
+    if truncate_text(text) != text:
+        out += f'<details class="more"><summary>Read all</summary><p>{html_escape(text)}</p></details>'
+    return out
 
 
 def _render_hero(data: HauntData) -> str:
@@ -241,6 +318,7 @@ def _render_hero(data: HauntData) -> str:
 <section class="hero">
     <p class="hero-line">{g} of {n} acceptance criteria are ghosts ({pct}%)</p>
     <p class="test-count">{data.test_count} test files scanned</p>
+    <p class="run-cta"><a class="cta" href="https://github.com/Ryugi62/contract-revenant">Run it on your repo</a> <a href="#run">one command</a></p>
 </section>
 """
 
@@ -271,12 +349,11 @@ def _render_graveyard(data: HauntData) -> str:
         parts.append('<details>')
         parts.append(f'<summary>{html_escape(feature)} — {k} ghost{"" if k == 1 else "s"}</summary>')
         parts.append('<ul>')
-        for ge in sorted(by_feature[feature], key=lambda x: x.detail.id):
+        for ge in sorted(by_feature[feature], key=lambda x: _numeric_key(x.detail.id)):
             crit_id = html_escape(ge.detail.id)
-            crit_text = html_escape(truncate_text(ge.detail.text))
             parts.append(f'<li class="tombstone">')
             parts.append(f'<span class="criterion-id">{crit_id}</span>')
-            parts.append(f'<span class="criterion-text">{crit_text}</span>')
+            parts.append(_epitaph(ge.detail.text))
             parts.append('</li>')
         parts.append('</ul>')
         parts.append('</details>')
@@ -300,12 +377,11 @@ def _render_candles(data: HauntData) -> str:
     parts = ['<section class="candles" id="candles">', '<h2>Candles (Expired)</h2>', '<ul>']
     for ee in sorted_expired:
         crit_id = html_escape(ee.detail.id)
-        crit_text = html_escape(truncate_text(ee.detail.text))
         gap = int(ee.gap_days)
         parts.append('<li>')
         parts.append(f'<span class="criterion-id">{crit_id}</span>')
-        parts.append(f'<span class="criterion-text">{crit_text}</span>')
         parts.append(f'<span class="expiry-gap">{gap} days</span>')
+        parts.append(_epitaph(ee.detail.text))
         parts.append('</li>')
     parts.append('</ul>')
     parts.append('</section>')
@@ -355,19 +431,25 @@ def _render_drift_svg(data: HauntData) -> str:
     ghost_points = " ".join(f"{_scale_x(i)},{_scale_y(r.ghost_count)}" for i, r in enumerate(sorted_data))
     expired_points = " ".join(f"{_scale_x(i)},{_scale_y(r.expired_count)}" for i, r in enumerate(sorted_data))
     
+    last = sorted_data[-1]
+    lg, le = last.ghost_count, last.expired_count
+    label = f"Drift over the last {n} commits. Newest commit: {lg} ghosts, {le} expired."
+    lx = _scale_x(n - 1)
     return f"""
-<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{label}">
     <rect width="800" height="400" fill="#1a1d26"/>
-    <line x1="50" y1="350" x2="750" y2="350" stroke="#2e3245" stroke-width="2"/>
-    <line x1="50" y1="50" x2="50" y2="350" stroke="#2e3245" stroke-width="2"/>
-    <polyline points="{ghost_points}" fill="none" stroke="#9e6b4a" stroke-width="2"/>
-    <polyline points="{expired_points}" fill="none" stroke="#5a8a6e" stroke-width="2"/>
+    <line x1="50" y1="350" x2="750" y2="350" stroke="#6b7088" stroke-width="2"/>
+    <line x1="50" y1="50" x2="50" y2="350" stroke="#6b7088" stroke-width="2"/>
+    <polyline points="{ghost_points}" fill="none" stroke="#9e6b4a" stroke-width="3"/>
+    <polyline points="{expired_points}" fill="none" stroke="#e0b04a" stroke-width="3" stroke-dasharray="10 6"/>
+    <text x="{lx - 6}" y="{_scale_y(lg) - 10}" fill="#e8ecf4" text-anchor="end" font-size="18" font-weight="bold">{lg} ghosts</text>
+    <text x="{lx - 6}" y="{_scale_y(le) - 10}" fill="#e8ecf4" text-anchor="end" font-size="18" font-weight="bold">{le} expired</text>
     <text x="400" y="380" fill="#c8cdd8" text-anchor="middle" font-size="14">Commits</text>
     <text x="20" y="200" fill="#c8cdd8" text-anchor="middle" font-size="14" transform="rotate(-90 20 200)">Count</text>
-    <circle cx="600" cy="30" r="5" fill="#9e6b4a"/>
-    <text x="610" y="35" fill="#c8cdd8" font-size="12">Ghosts</text>
-    <circle cx="680" cy="30" r="5" fill="#5a8a6e"/>
-    <text x="690" y="35" fill="#c8cdd8" font-size="12">Expired</text>
+    <line x1="520" y1="28" x2="550" y2="28" stroke="#9e6b4a" stroke-width="3"/>
+    <text x="558" y="34" fill="#c8cdd8" font-size="18">Ghosts</text>
+    <line x1="640" y1="28" x2="670" y2="28" stroke="#e0b04a" stroke-width="3" stroke-dasharray="10 6"/>
+    <text x="678" y="34" fill="#c8cdd8" font-size="18">Expired</text>
 </svg>
 """
 
@@ -426,6 +508,10 @@ def render_haunt_report(data: HauntData) -> str:
         '</section>',
         _render_exorcise_guide(),
         '</main>',
+        '<footer id="run">'
+        '<p>Run it on your repo — source: <a href="https://github.com/Ryugi62/contract-revenant">github.com/Ryugi62/contract-revenant</a></p>'
+        '<code>python3 -m revenant haunt . --out report.html</code>'
+        '</footer>',
         '<a class="to-top" href="#top" aria-label="Back to top">↑ Top</a>',
         '</body>',
         '</html>',

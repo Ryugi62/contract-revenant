@@ -134,7 +134,7 @@ Add a `haunt` subcommand that produces a self-contained HTML audit report. Work 
   - [x] 7.1 Write failing tests for the SVG drift curve
     - Assert output contains `<svg` and `</svg>`
     - Assert output contains two `<polyline` elements
-    - Assert ghost polyline uses `stroke="#9e6b4a"` and expired polyline uses `stroke="#5a8a6e"`
+    - Assert ghost polyline uses `stroke="#9e6b4a"` and expired polyline uses `stroke="#e0b04a"`
     - Assert axes (`<line`) and axis label (`<text`) elements are present
     - Assert SVG renders without error for 0 data points, 1 data point, and 10 data points
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
@@ -151,7 +151,7 @@ Add a `haunt` subcommand that produces a self-contained HTML audit report. Work 
   - [ ]* 7.4 Write property-based test: drift curve color coding
     - **Property 23: Drift curve color coding**
     - **Validates: Requirements 7.2**
-    - Use Hypothesis; assert the ghost polyline has `stroke="#9e6b4a"` and expired polyline has `stroke="#5a8a6e"`
+    - Use Hypothesis; assert the ghost polyline has `stroke="#9e6b4a"` and expired polyline has `stroke="#e0b04a"`
 
 - [x] 8. Implement exorcise guide section and its tests
   - [x] 8.1 Write failing tests for the exorcise guide
@@ -304,3 +304,8 @@ Add a `haunt` subcommand that produces a self-contained HTML audit report. Work 
   - [x] 15.1 Red tests first in `tests/test_haunt_navigation.py` (13.1–13.4)
   - [x] 15.2 Collapsed feature groups, jump list, Back to top link, headstone CSS in `revenant/application/haunt.py`
   - _Requirements: 13.1, 13.2, 13.3, 13.4_
+
+- [ ] 16. The report agrees with itself and leads to a run
+  - [ ] 16.1 Write failing tests for drift-curve agreement, newest-point labels, "Read all", numeric order, footer, and candle colour
+  - [ ] 16.2 Implement per-line blame in the drift curve and the renderer changes
+  - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7_

@@ -46,7 +46,7 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 1. THE HauntRenderer SHALL return a valid HTML string that contains all CSS inline, requires no external stylesheets, scripts, or fonts, and renders correctly in a browser with no network access.
 2. THE HauntRenderer SHALL use only inline SVG for charts; THE HauntRenderer SHALL NOT use `<canvas>`, `<img src="…">`, or any external chart library reference.
 3. THE HauntRenderer SHALL NOT include any `<script>` elements; the report SHALL be fully readable without JavaScript.
-4. THE HauntRenderer SHALL apply the dark palette: background `#0d0f14`, surface `#1a1d26`, border `#2e3245`, body text `#c8cdd8`, heading text `#e8ecf4`, accent `#7c5cbf`, ghost indicator `#9e6b4a`, expired indicator `#5a8a6e`.
+4. THE HauntRenderer SHALL apply the dark palette: background `#0d0f14`, surface `#1a1d26`, border `#2e3245`, body text `#c8cdd8`, heading text `#e8ecf4`, accent `#7c5cbf`, ghost indicator `#9e6b4a`, expired indicator `#e0b04a` (candle flame; was moss green `#5a8a6e`, which the live report uses for "trusted" — revised 2026-12-04).
 5. THE HauntRenderer SHALL ensure every text/background colour pair meets WCAG AA contrast (≥ 4.5 : 1 for normal text, ≥ 3 : 1 for large text).
 6. WHEN a user's browser signals `prefers-reduced-motion: reduce`, THE HauntRenderer SHALL replace any animated element with an instant state change via a `@media (prefers-reduced-motion: reduce)` CSS rule that sets `animation: none` and `transition: none`.
 
@@ -103,7 +103,7 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 #### Acceptance Criteria
 
 1. THE HauntRenderer SHALL render one inline SVG line chart showing ghost count and expired count as separate lines across N data points (one per commit), where N is supplied by the caller.
-2. THE HauntRenderer SHALL draw the ghost line using colour `#9e6b4a` and the expired line using colour `#5a8a6e`.
+2. THE HauntRenderer SHALL draw the ghost line using colour `#9e6b4a` and the expired line using colour `#e0b04a`, dashed (revised 2026-12-04, see Requirement 14).
 3. THE HauntRenderer SHALL render axes and axis labels; axis label text SHALL meet WCAG AA contrast (≥ 4.5 : 1) against the chart background.
 4. WHEN N is 1 or fewer data points are available, THE HauntRenderer SHALL render the chart with the available data points and SHALL NOT raise an error or omit the section.
 5. THE HauntRenderer SHALL accept a list of `CommitResult` values (reusing the existing `CommitResult` dataclass from `application/drift.py`) as the data source for the drift curve.
@@ -172,3 +172,17 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 2. THE HauntRenderer SHALL render, directly after the HeroLine section, a jump list with one in-page link each to the Graveyard, Candles, Drift Curve and How to Exorcise Ghosts sections.
 3. THE HauntRenderer SHALL render a "Back to top" link (`href="#top"`, `aria-label="Back to top"`) fixed to the bottom-right corner of the viewport, working without JavaScript.
 4. THE HauntRenderer SHALL draw each tombstone as a headstone — rounded top corners and square bottom corners — and lay tombstones out in a responsive grid.
+
+### Requirement 14: The report agrees with itself and leads to a run
+
+**User Story:** As a judge or developer reading the haunted report, I want every section to tell the same story and the page to show me how to run it on my repo, so that I trust the numbers and know my next step. (Added 2026-12-04 after three independent UX reviews found the candles saying "No expired criteria" while the drift curve's newest point showed 9 expired, no path to the source repository, and epitaphs cut off at 90 characters with no way to read them.)
+
+#### Acceptance Criteria
+
+1. THE HauntAdapter SHALL compute each drift-curve point with per-line change times (`git blame` at that commit), the same rule the report uses, so that for a clean working tree the newest point's ghost and expired counts equal the report's.
+2. THE HauntRenderer SHALL print the newest point's ghost and expired counts as text in the drift curve, give the SVG `role="img"` with an `aria-label` stating those counts, and draw the expired line dashed so the two lines differ without colour.
+3. WHEN a CriterionText is truncated, THE HauntRenderer SHALL also render the full text in a nested `<details>` element whose summary reads "Read all", working without JavaScript.
+4. THE HauntRenderer SHALL order criteria within a feature by their numeric parts (1.6 before 2.1 before 10.1).
+5. THE HauntRenderer SHALL end the page with a footer that links to the source repository `https://github.com/Ryugi62/contract-revenant` and shows the command that produces the report (`python3 -m revenant haunt . --out report.html`).
+6. THE HauntRenderer SHALL colour expired criteria with a candle-flame hue distinct from the ghost hue and from green, with text contrast of at least 4.5:1 on the page background.
+7. THE HauntRenderer SHALL render, inside the HeroLine section directly under the ghost line, one primary action linking to the source repository and to the footer's run command (`#run`).
