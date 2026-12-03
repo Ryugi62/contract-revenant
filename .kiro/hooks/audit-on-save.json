@@ -1,7 +1,0 @@
-{
-  "name": "audit-on-save",
-  "description": "SPEC 또는 시험 파일을 저장하면 계약 감사를 돌려 유령 인용·만료 건수를 보여 준다",
-  "version": "1",
-  "when": { "type": "fileEdited", "patterns": ["**/SPEC-*.md", "**/test_*.py"] },
-  "then": { "type": "askAgent", "prompt": "python3 -m revenant <specs폴더> <tests폴더> --git . --list 를 실행하고, 방금 저장한 파일 때문에 유령 인용이나 만료가 늘었으면 어떤 계약인지 한 줄로 알려 줘. SPEC.md 용어를 쓸 것." }
-}
