@@ -84,7 +84,7 @@ def drift_svg(rows: Sequence[CommitResult]) -> str:
 
 
 CSS = """
-:root{--fg:#191f28;--sub:#4e5968;--line:#e5e8eb;--bg:#f9fafb;--accent:#f04452;--blue:#3182f6}
+:root{--fg:#191f28;--sub:#4e5968;--line:#e5e8eb;--bg:#f9fafb;--accent:#f04452;--accent-text:#d91a2a;--blue:#3182f6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
 font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 main{max-width:880px;margin:0 auto;padding:48px 20px 64px}
@@ -94,7 +94,7 @@ h1.headline{font-size:32px;line-height:1.3;margin:0 0 8px;font-weight:700}
 .tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
 .tile b{display:block;font-size:28px;line-height:1.2}.tile span{font-weight:600}
 .tile p{margin:6px 0 0;color:var(--sub);font-size:13px;line-height:1.45}
-.tile.warn b{color:var(--accent)}
+.tile.warn b{color:var(--accent-text)}
 section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:16px}
 h2{font-size:20px;margin:0 0 12px}table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:600}
@@ -105,6 +105,7 @@ polyline{fill:none;stroke-width:2}polyline.ghost{stroke:var(--accent)}polyline.e
 circle.ghost{fill:var(--accent)}circle.expired{fill:var(--blue)}
 .legend span{margin-right:16px;color:var(--sub)}.legend i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;vertical-align:-1px}
 .note{color:var(--sub);font-size:13px;margin:8px 0 0}
+.note.lead{margin:-20px 0 32px}
 footer{color:var(--sub);font-size:13px;margin-top:32px}
 """
 
@@ -152,6 +153,9 @@ def render_html(rep: AuditReport, title: str, drift_rows: Optional[Sequence[Comm
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>%s</title><style>%s</style></head><body><main>%s<p class=\"sub\">%s</p>"
+        '<p class="note lead">This is a saved report. Run it on your own repo: '
+        '<code>python3 -m revenant report SPECS TESTS --out report.html</code></p>'
+
         '<div class="tiles">%s</div>%s'
         "<section><h2>Expired contracts</h2>%s</section>"
         "<section><h2>Ghost contracts</h2>%s</section>"

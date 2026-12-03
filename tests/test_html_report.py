@@ -172,3 +172,11 @@ def test_drift_section_states_its_time_basis():  # html-report#4.1
                               "aaa,2026-11-01T00:00:00+09:00,3,1\nbbb,2026-12-01T00:00:00+09:00,5,2\n")
     page = hr.render_html(_rep(), title="t", drift_rows=rows)
     assert "Each point is an audit of the repository at one past commit (2 commits)" in page
+
+
+def test_saved_report_says_how_to_rerun():  # html-report#5.1 (static page states it is saved + one-line rerun)
+    page = hr.render_html(_rep(), title="t")
+    head_end = page.index("</h1>")
+    note = page[head_end:page.index('<div class="tiles">')]
+    assert "This is a saved report." in note
+    assert "python3 -m revenant report" in note
