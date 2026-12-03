@@ -83,16 +83,66 @@ section {
     list-style: none;
 }
 
+.graveyard ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
 .tombstone {
     background-color: var(--color-bg);
-    border-left: 3px solid var(--color-ghost);
-    padding: 0.75rem;
-    margin-bottom: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-ghost);
+    border-radius: 48px 48px 0 0;
+    padding: 1.25rem 1rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    min-height: 140px;
+}
+
+.tombstone .criterion-id {
+    display: block;
+    margin: 0 0 0.5rem;
+}
+
+.graveyard details {
+    border-top: 1px solid var(--color-border);
+    padding: 0.75rem 0;
+}
+
+.graveyard summary {
+    cursor: pointer;
+    color: var(--color-heading);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: -1rem 0 2rem;
+}
+
+a {
+    color: #b9a3e8;
+}
+
+.to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent);
+    border-radius: 24px;
+    padding: 8px 16px;
+    text-decoration: none;
 }
 
 .criterion-id {
     font-weight: bold;
-    color: var(--color-ghost);
+    color: #c4906c;  /* ghost hue lifted to 6.9:1 on #0d0f14 — #9e6b4a is 4.25:1, below AA for text */
     margin-right: 0.5rem;
 }
 
@@ -133,19 +183,22 @@ section {
 </style>
 </head>
 <body>
-<header>
+<header id="top">
 <h1>Contract Revenant Audit</h1>
 </header>
 <main>
 
 <section class="hero">
-    <p class="hero-line">95 of 121 acceptance criteria are ghosts (78.5%)</p>
-    <p class="test-count">19 test files scanned</p>
+    <p class="hero-line">94 of 125 acceptance criteria are ghosts (75.2%)</p>
+    <p class="test-count">20 test files scanned</p>
 </section>
 
-<section class="graveyard">
+<nav class="jump" aria-label="Sections"><a href="#graveyard">Graveyard</a><a href="#candles">Candles</a><a href="#drift-curve">Drift curve</a><a href="#exorcise">How to exorcise</a></nav>
+<section class="graveyard" id="graveyard">
 <h2>Graveyard</h2>
-<h3>drift-curve</h3>
+<p>One headstone per acceptance criterion that no test cites. Open a feature to read them.</p>
+<details>
+<summary>drift-curve — 24 ghosts</summary>
 <ul>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#1.1</span>
@@ -244,7 +297,9 @@ section {
 <span class="criterion-text">THE SYSTEM SHALL keep every module in the `domain/` package free of `subprocess`, `pathlib…</span>
 </li>
 </ul>
-<h3>haunted-report</h3>
+</details>
+<details>
+<summary>haunted-report — 51 ghosts</summary>
 <ul>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.1</span>
@@ -329,10 +384,6 @@ section {
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.4</span>
 <span class="criterion-text">THE HauntRenderer SHALL apply the dark palette: background `#0d0f14`, surface `#1a1d26`, b…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#2.5</span>
-<span class="criterion-text">THE HauntRenderer SHALL ensure every text/background colour pair meets WCAG AA contrast (≥…</span>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.6</span>
@@ -455,14 +506,18 @@ section {
 <span class="criterion-text">THE HauntRenderer SHALL be located in `revenant/application/` and SHALL NOT import from `r…</span>
 </li>
 </ul>
-<h3>html-report</h3>
+</details>
+<details>
+<summary>html-report — 1 ghost</summary>
 <ul>
 <li class="tombstone">
 <span class="criterion-id">html-report#1.4</span>
 <span class="criterion-text">WHEN the report is rendered and the total is above 0, THE SYSTEM SHALL show, directly unde…</span>
 </li>
 </ul>
-<h3>kiro-spec-audit</h3>
+</details>
+<details>
+<summary>kiro-spec-audit — 18 ghosts</summary>
 <ul>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#1.1</span>
@@ -537,22 +592,23 @@ section {
 <span class="criterion-text">THE SYSTEM SHALL NOT add any `subprocess`, `pathlib`, `os`, or network import to `domain/`…</span>
 </li>
 </ul>
+</details>
 </section>
 
-<section class="candles">
+<section class="candles" id="candles">
     <h2>Candles (Expired)</h2>
     <p>No expired criteria.</p>
 </section>
 
-<section class="drift-curve">
+<section class="drift-curve" id="drift-curve">
 <h2>Drift Curve</h2>
 
 <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
     <rect width="800" height="400" fill="#1a1d26"/>
     <line x1="50" y1="350" x2="750" y2="350" stroke="#2e3245" stroke-width="2"/>
     <line x1="50" y1="50" x2="50" y2="350" stroke="#2e3245" stroke-width="2"/>
-    <polyline points="50.0,53.092783505154614 127.77777777777777,50.0 205.55555555555554,53.092783505154614 283.3333333333333,56.185567010309285 361.1111111111111,56.185567010309285 438.8888888888889,53.092783505154614 516.6666666666666,53.092783505154614 594.4444444444445,56.185567010309285 672.2222222222222,56.185567010309285 750.0,56.185567010309285" fill="none" stroke="#9e6b4a" stroke-width="2"/>
-    <polyline points="50.0,340.7216494845361 127.77777777777777,325.25773195876286 205.55555555555554,325.25773195876286 283.3333333333333,328.35051546391753 361.1111111111111,328.35051546391753 438.8888888888889,328.35051546391753 516.6666666666666,328.35051546391753 594.4444444444445,325.25773195876286 672.2222222222222,325.25773195876286 750.0,325.25773195876286" fill="none" stroke="#5a8a6e" stroke-width="2"/>
+    <polyline points="50.0,53.125 127.77777777777777,53.125 205.55555555555554,50.0 283.3333333333333,50.0 361.1111111111111,53.125 438.8888888888889,53.125 516.6666666666666,53.125 594.4444444444445,53.125 672.2222222222222,53.125 750.0,56.25" fill="none" stroke="#9e6b4a" stroke-width="2"/>
+    <polyline points="50.0,328.125 127.77777777777777,328.125 205.55555555555554,328.125 283.3333333333333,328.125 361.1111111111111,325.0 438.8888888888889,325.0 516.6666666666666,325.0 594.4444444444445,325.0 672.2222222222222,325.0 750.0,321.875" fill="none" stroke="#5a8a6e" stroke-width="2"/>
     <text x="400" y="380" fill="#c8cdd8" text-anchor="middle" font-size="14">Commits</text>
     <text x="20" y="200" fill="#c8cdd8" text-anchor="middle" font-size="14" transform="rotate(-90 20 200)">Count</text>
     <circle cx="600" cy="30" r="5" fill="#9e6b4a"/>
@@ -563,7 +619,7 @@ section {
 
 </section>
 
-<section class="exorcise-guide">
+<section class="exorcise-guide" id="exorcise">
     <h2>How to Exorcise Ghosts</h2>
     <p>To fix ghost criteria, either:</p>
     <ol>
@@ -580,5 +636,6 @@ section {
 </section>
 
 </main>
+<a class="to-top" href="#top" aria-label="Back to top">↑ Top</a>
 </body>
 </html>

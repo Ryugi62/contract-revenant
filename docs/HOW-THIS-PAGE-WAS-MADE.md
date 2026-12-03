@@ -8,7 +8,7 @@
 
 # How `docs/haunted/index.html` was made
 
-- Input: this repository's own `.kiro/specs` (5 features, 121 acceptance criteria) and `tests/`.
-- Command (2026-12-04, at commit cf6bfe1): `python3 -m revenant haunt . --out docs/haunted/index.html`
+- Input: this repository's own `.kiro/specs` (5 features, 125 acceptance criteria) and `tests/`.
+- Command (2026-12-04, at commit 822817b): `python3 -m revenant haunt . --out docs/haunted/index.html`
 - One tombstone per ghost criterion (no test cites it); expired criteria get a candle with their age in days. The headline is the same as `python3 -m revenant kiro .`.
 - `docs/index.html` links to it from its lead line (one hand-added link; the rest of that page is unchanged `revenant report` output).
