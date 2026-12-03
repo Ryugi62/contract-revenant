@@ -14,8 +14,9 @@ from .git_source import GitError, list_commits
 
 # Format-A: "1.1 WHEN/IF/THE ..."
 _FORMAT_A = re.compile(r"^(\d+\.\d+)\s+(WHEN|IF|THE)\b")
-# Format-B heading: "### Requirement N"
-_FORMAT_B_HEADING = re.compile(r"^###\s+Requirement\s+(\d+)\s*$")
+# Format-B heading: "### Requirement N" optionally followed by colon/em-dash and title
+# Examples: "### Requirement 1", "### Requirement 1: Title", "### Requirement 1 — Title"
+_FORMAT_B_HEADING = re.compile(r"^###\s+Requirement\s+(\d+)(?:\s*[:—\-].*)?$")
 # Format-B item: "1. WHEN/IF/THE ..."
 _FORMAT_B_ITEM = re.compile(r"^(\d+)\.\s+(WHEN|IF|THE)\b")
 

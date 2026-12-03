@@ -92,3 +92,80 @@ def test_changed_at_fallback_no_git():
         assert len(contracts) == 1
         # Allow small floating-point tolerance
         assert abs(contracts[0].changed_at - expected_mtime) < 0.01
+
+
+def test_format_b_with_colon_title():
+    """Regression: '### Requirement N: Title' heading (Kiro canonical layout) is recognised.
+
+    The haunted-report requirements.md uses exactly this layout:
+        ### Requirement 1: CLI entry point
+
+        **User Story:** ...
+
+        #### Acceptance Criteria
+
+        1. WHEN ...
+        2. WHEN ...
+
+    The parser must handle the colon-plus-title suffix and must skip the intervening
+    User Story paragraph and the '#### Acceptance Criteria' sub-heading.
+    """
+    content = (
+        "# Requirements Document\n"
+        "\n"
+        "## Requirements\n"
+        "\n"
+        "### Requirement 1: CLI entry point\n"
+        "\n"
+        "**User Story:** As a developer, I want to do something.\n"
+        "\n"
+        "#### Acceptance Criteria\n"
+        "\n"
+        "1. WHEN the user does X, THE SYSTEM SHALL do Y.\n"
+        "2. WHEN the user does A, THE SYSTEM SHALL do B.\n"
+        "3. IF something fails, THE SYSTEM SHALL report an error.\n"
+        "\n"
+        "### Requirement 2: Self-contained output\n"
+        "\n"
+        "**User Story:** As a developer, I want a self-contained file.\n"
+        "\n"
+        "#### Acceptance Criteria\n"
+        "\n"
+        "1. THE SYSTEM SHALL produce valid output.\n"
+        "2. THE SYSTEM SHALL require no external dependencies.\n"
+    )
+    with tempfile.TemporaryDirectory() as td:
+        specs_dir = Path(td)
+        feature_dir = specs_dir / "my-feature"
+        feature_dir.mkdir()
+        (feature_dir / "requirements.md").write_text(content)
+        contracts = load_kiro_contracts(specs_dir)
+        names = {c.name for c in contracts}
+        assert "my-feature#1.1" in names, f"Missing 1.1; got {names}"
+        assert "my-feature#1.2" in names, f"Missing 1.2; got {names}"
+        assert "my-feature#1.3" in names, f"Missing 1.3; got {names}"
+        assert "my-feature#2.1" in names, f"Missing 2.1; got {names}"
+        assert "my-feature#2.2" in names, f"Missing 2.2; got {names}"
+        assert len(contracts) == 5, f"Expected 5, got {len(contracts)}: {names}"
+
+
+def test_format_b_with_emdash_title():
+    """'### Requirement N — Title' (em-dash variant used by kiro-spec-audit) is recognised."""
+    content = (
+        "# Requirements\n"
+        "\n"
+        "### Requirement 3 \u2014 Some title\n"
+        "\n"
+        "1. WHEN user clicks, THE SYSTEM SHALL respond.\n"
+        "2. IF missing, THE SYSTEM SHALL raise.\n"
+    )
+    with tempfile.TemporaryDirectory() as td:
+        specs_dir = Path(td)
+        feature_dir = specs_dir / "em-feature"
+        feature_dir.mkdir()
+        (feature_dir / "requirements.md").write_text(content)
+        contracts = load_kiro_contracts(specs_dir)
+        names = {c.name for c in contracts}
+        assert "em-feature#3.1" in names, f"Missing 3.1; got {names}"
+        assert "em-feature#3.2" in names, f"Missing 3.2; got {names}"
+        assert len(contracts) == 2, f"Expected 2, got {len(contracts)}: {names}"
