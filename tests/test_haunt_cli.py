@@ -142,10 +142,14 @@ def test_exorcise_hook_valid_json():
 
 
 def test_exorcise_hook_trigger():
+    """Feature: haunted-report
+    Validates: Requirements 11.3
+    """
     hook_path = Path(__file__).parent.parent / ".kiro" / "hooks" / "haunt-exorcise.json"
     data = json.loads(hook_path.read_text())
     hook = data["hooks"][0]
-    assert hook["trigger"] == "ManualButton"
+    assert hook["trigger"] == "PostTaskExec"
+    assert (Path(__file__).parent.parent / ".kiro" / "steering" / "exorcise.md").read_text().startswith("---\ninclusion: manual")
 
 
 def test_exorcise_hook_agent_type():

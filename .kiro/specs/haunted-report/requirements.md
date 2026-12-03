@@ -147,8 +147,8 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 
 1. THE SaveHook SHALL be configured as a `PostFileSave` Kiro hook with a matcher regex that matches the pattern `\.kiro/specs/.*/requirements\.md`.
 2. WHEN a `requirements.md` file is saved, THE SaveHook SHALL run `python3 -m revenant kiro .` in the workspace root so that newly added criteria appear as ghost citations immediately.
-3. THE ExorciseHook SHALL be configured as a user-triggered (`askAgent`) Kiro hook.
-4. WHEN triggered, THE ExorciseHook SHALL first run `python3 -m revenant kiro . --list` to enumerate current ghost criteria, then for each ghost criterion either write a focused test that genuinely checks the criterion or add `Validates: Requirements <criterion_id>` and `Feature: <feature_name>` tags to an existing test that genuinely checks the criterion, and SHALL NOT add tags to a test that does not check the criterion.
+3. THE ExorciseHook SHALL be configured as a `PostTaskExec` Kiro hook with an agent action, so it fires after every spec task (Kiro 1.4 has no manual hook trigger; on-demand exorcism lives in the manual steering file `.kiro/steering/exorcise.md`). (Revised 2026-12-03.)
+4. WHEN triggered, THE ExorciseHook SHALL read the finished task's `_Requirements_` line, first run `python3 -m revenant kiro . --list` to enumerate current ghost criteria, then for each ghost criterion either write a focused test that genuinely checks the criterion or add `Validates: Requirements <criterion_id>` and `Feature: <feature_name>` tags to an existing test that genuinely checks the criterion, and SHALL NOT add tags to a test that does not check the criterion.
 5. WHEN the ExorciseHook completes, THE ExorciseHook SHALL rerun `python3 -m revenant kiro .` and report the before and after ghost counts to the user.
 
 ### Requirement 12: Architecture purity
