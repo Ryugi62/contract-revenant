@@ -1,4 +1,4 @@
-"""표류 곡선(drift-curve) application 계층 — 순수 함수만."""
+"""drift-curve application layer — pure functions only."""
 import datetime
 from dataclasses import dataclass
 from typing import List
@@ -7,13 +7,13 @@ from typing import List
 @dataclass
 class CommitResult:
     commit_hash: str
-    commit_epoch: float   # Unix epoch 초
+    commit_epoch: float   # Unix epoch seconds
     ghost_count: int
     expired_count: int
 
 
 def render_csv(results: List[CommitResult]) -> str:
-    """CommitResult 목록을 CSV 문자열로 반환. epoch 오름차순 정렬."""
+    """Return CommitResults as a CSV string, oldest first."""
     header = "commit_hash,commit_date,ghost_count,expired_count"
     sorted_results = sorted(results, key=lambda r: r.commit_epoch)
     rows = [header]
@@ -25,14 +25,14 @@ def render_csv(results: List[CommitResult]) -> str:
 
 
 def render_bar(results: List[CommitResult], bar_width: int = 20) -> str:
-    """CommitResult 목록을 막대 차트 문자열로 반환. epoch 오름차순 정렬.
+    """Return CommitResults as a bar chart string, oldest first.
 
-    출력 형식:
-      첫 줄: 범례  ▓=유령인용 ░=만료
-      이후 줄: <hash7> <YYYY-MM-DD> <ghost_bar><expired_bar> G:<n> E:<n>
+    Format:
+      first line: legend  ▓=ghost ░=expired
+      then: <hash7> <YYYY-MM-DD> <ghost_bar><expired_bar> G:<n> E:<n>
     """
     if not results:
-        return "▓=유령인용 ░=만료"
+        return "▓=ghost ░=expired"
 
     sorted_results = sorted(results, key=lambda r: r.commit_epoch)
 
@@ -44,7 +44,7 @@ def render_bar(results: List[CommitResult], bar_width: int = 20) -> str:
             return 0
         return round(value * bar_width / max_val)
 
-    lines = ["▓=유령인용 ░=만료"]
+    lines = ["▓=ghost ░=expired"]
     for r in sorted_results:
         dt = datetime.datetime.fromtimestamp(r.commit_epoch, tz=datetime.timezone.utc).astimezone()
         date_str = dt.strftime("%Y-%m-%d")

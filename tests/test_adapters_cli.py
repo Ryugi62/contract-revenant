@@ -33,7 +33,7 @@ def test_cli_prints_counts(tmp_path, capsys):
     code = main([str(root / "specs"), str(root / "tests")])
     out = capsys.readouterr().out
     assert code == 0
-    assert "유령 인용: 1" in out and "만료: 1" in out and "계약: 2" in out
+    assert "Ghost citations: 1" in out and "Expired: 1" in out and "Contracts: 2" in out
 
 
 def test_cli_missing_dir_exit_2(tmp_path, capsys):

@@ -1,6 +1,6 @@
-# 요구사항 — 계약 감사 (SPEC.md의 Given/When/Then과 동일)
-1. WHEN 어떤 시험도 계약 이름을 인용하지 않으면 THE SYSTEM SHALL 그 계약을 유령 인용으로 센다.
-2. WHEN 시험이 계약을 인용하고 계약의 마지막 수정이 인용 시험들의 가장 늦은 수정보다 늦으면 THE SYSTEM SHALL 만료로 센다.
-3. WHEN 계약 이름이 다른 계약 이름의 접두어(`SPEC-foo` / `SPEC-foo-bar`)이면 THE SYSTEM SHALL 단어 경계로 구분한다.
-4. THE SYSTEM SHALL 항상 유령 + 검증됨 = 전체 계약 수를 유지한다.
-5. WHEN 계약이 0건이면 THE SYSTEM SHALL 오류 없이 0을 출력한다.
+# Requirements — Contract audit (same as the Given/When/Then in SPEC.md)
+1. WHEN no test cites a contract name THE SYSTEM SHALL count that contract as a ghost citation.
+2. WHEN a test cites a contract and the contract's last change is later than the latest change among its citing tests THE SYSTEM SHALL count it as expired.
+3. WHEN one contract name is a prefix of another (`SPEC-foo` / `SPEC-foo-bar`) THE SYSTEM SHALL tell them apart by word boundaries.
+4. THE SYSTEM SHALL always keep ghost + verified = total number of contracts.
+5. WHEN there are 0 contracts THE SYSTEM SHALL print 0 without an error.

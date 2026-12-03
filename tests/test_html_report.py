@@ -164,7 +164,7 @@ def test_html_report_is_pure():  # html-report#6.1
 def test_median_matches_cli_text_report():  # html-report#1.2 (same figure as `revenant` text output)
     from revenant.application.report import render
     rep = AuditReport(total=3, verified_names=["a", "b"], expired_names=["a", "b"], expired_gaps_days=[6.5, 6.6])
-    cli_med = [l for l in render(rep).splitlines() if "만료 간격" in l][0].split(": ")[1]
+    cli_med = [l for l in render(rep).splitlines() if "Median expiry gap" in l][0].split(": ")[1]
     assert "Median expiry gap (days)</span><b>%s</b>" % cli_med in hr.render_html(rep, title="t")
 
 

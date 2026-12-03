@@ -14,49 +14,49 @@ from .domain.model import TestFile
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="revenant", description="계약(SPEC) 유령 인용·검증 만료 감사")
-    ap.add_argument("specs", help="SPEC-*.md가 있는 폴더")
-    ap.add_argument("tests", help="test_*.py가 있는 폴더")
-    ap.add_argument("--git", metavar="REPO", help="수정 시각을 파일 mtime 대신 이 git 레포의 마지막 커밋 시각으로")
-    ap.add_argument("--loose", action="store_true", help="인용을 단순 부분 문자열로 판정")
-    ap.add_argument("--spec-depth", type=int, default=None, help="SPEC 탐색 깊이 상한")
-    ap.add_argument("--list", action="store_true", help="유령·만료 계약 이름도 출력")
+    ap = argparse.ArgumentParser(prog="revenant", description="Audit SPEC contracts for ghost citations (no test cites them) and expired verification")
+    ap.add_argument("specs", help="folder with SPEC-*.md")
+    ap.add_argument("tests", help="folder with test_*.py")
+    ap.add_argument("--git", metavar="REPO", help="use last git commit time instead of file mtime")
+    ap.add_argument("--loose", action="store_true", help="plain substring citation")
+    ap.add_argument("--spec-depth", type=int, default=None, help="max spec search depth")
+    ap.add_argument("--list", action="store_true", help="also print ghost and expired contract names")
     a = ap.parse_args(argv)
     for d in (a.specs, a.tests):
         if not Path(d).is_dir():
-            print("폴더 없음: %s" % d, file=sys.stderr)
+            print("folder not found: %s" % d, file=sys.stderr)
             return 2
     contracts, tests = load_from_dirs(Path(a.specs), Path(a.tests),
                                       Path(a.git) if a.git else None, a.spec_depth)
     rep = audit(contracts, tests, loose=a.loose)
     print(render(rep))
     if a.list:
-        print("\n[유령 인용]\n" + "\n".join(rep.ghost_names))
-        print("\n[만료]\n" + "\n".join(rep.expired_names))
+        print("\n[Ghost citations]\n" + "\n".join(rep.ghost_names))
+        print("\n[Expired]\n" + "\n".join(rep.expired_names))
     return 0
 
 
 def drift_curve_main(argv=None) -> int:
-    """drift-curve 서브커맨드: 커밋 이력을 순회하며 유령·만료 추이를 출력."""
+    """drift-curve sub-command: replay the audit over git history and print ghost/expired counts per commit."""
     ap = argparse.ArgumentParser(
         prog="revenant drift-curve",
-        description="커밋별 유령 인용·만료 추이(표류 곡선)를 CSV로 출력",
+        description="Write ghost/expired counts per commit (the drift curve) as CSV",
     )
-    ap.add_argument("specs", help="SPEC-*.md 가 있는 서브디렉터리 (레포 기준 상대 경로)")
-    ap.add_argument("tests", help="test_*.py 가 있는 서브디렉터리 (레포 기준 상대 경로)")
-    ap.add_argument("--repo", default=".", metavar="REPO", help="git 레포 루트 (기본값: 현재 디렉터리)")
-    ap.add_argument("--commits", type=int, default=10, metavar="N", help="분석할 최근 커밋 수 (기본값: 10)")
-    ap.add_argument("--out", metavar="FILE", help="CSV 저장 경로 (없으면 stdout)")
-    ap.add_argument("--loose", action="store_true", help="인용을 단순 부분 문자열로 판정")
+    ap.add_argument("specs", help="sub-folder with SPEC-*.md (relative to the repo)")
+    ap.add_argument("tests", help="sub-folder with test_*.py (relative to the repo)")
+    ap.add_argument("--repo", default=".", metavar="REPO", help="git repository root (default: current directory)")
+    ap.add_argument("--commits", type=int, default=10, metavar="N", help="number of recent commits to replay (default: 10)")
+    ap.add_argument("--out", metavar="FILE", help="CSV output path (default: stdout)")
+    ap.add_argument("--loose", action="store_true", help="plain substring citation")
     a = ap.parse_args(argv)
 
     repo = Path(a.repo).resolve()
     specs_path = repo / a.specs
     tests_path = repo / a.tests
 
-    for label, p in [("specs 경로", specs_path), ("tests 경로", tests_path)]:
+    for label, p in [("specs folder", specs_path), ("tests folder", tests_path)]:
         if not p.is_dir():
-            print(f"{label} 없음: {p}", file=sys.stderr)
+            print(f"{label} not found: {p}", file=sys.stderr)
             return 2
 
     try:
@@ -79,10 +79,10 @@ def drift_curve_main(argv=None) -> int:
             expired_count=rep.expired_count,
         ))
 
-    # 막대 차트 → stderr
+    # bar chart -> stderr
     print(render_bar(results), file=sys.stderr)
 
-    # CSV → 파일 또는 stdout
+    # CSV -> file or stdout
     csv_text = render_csv(results)
     if a.out:
         Path(a.out).write_text(csv_text, encoding="utf-8")
@@ -218,7 +218,7 @@ def haunt_main(argv=None) -> int:
 
 
 def report_main(argv=None) -> int:
-    """report 서브커맨드: 감사 1회를 자족형 HTML 한 장으로 (.kiro/specs/html-report)."""
+    """report sub-command: one audit as one self-contained HTML page (.kiro/specs/html-report)."""
     import datetime
     from .application.html_report import headline, parse_drift_csv, redact, render_html
 

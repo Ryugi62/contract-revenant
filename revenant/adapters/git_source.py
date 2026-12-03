@@ -18,7 +18,7 @@ def list_commits(repo: Path, n: int) -> List[Tuple[str, float]]:
             capture_output=True, text=True, check=True,
         )
     except subprocess.CalledProcessError as e:
-        raise GitError(f"git log 실패: {e}") from e
+        raise GitError(f"git log failed: {e}") from e
 
     commits: List[Tuple[str, float]] = []
     for line in result.stdout.splitlines():
