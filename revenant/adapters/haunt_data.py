@@ -12,13 +12,8 @@ from ..domain.model import Contract, TestFile
 from .kiro_specs import _line_changed_at
 from .git_source import GitError, list_commits
 
-# Format-A: "1.1 WHEN/IF/THE ..."
-_FORMAT_A = re.compile(r"^(\d+\.\d+)\s+(WHEN|IF|THE)\b")
-# Format-B heading: "### Requirement N" optionally followed by colon/em-dash and title
-# Examples: "### Requirement 1", "### Requirement 1: Title", "### Requirement 1 — Title"
-_FORMAT_B_HEADING = re.compile(r"^###\s+Requirement\s+(\d+)(?:\s*[:—\-].*)?$")
-# Format-B item: "1. WHEN/IF/THE ..."
-_FORMAT_B_ITEM = re.compile(r"^(\d+)\.\s+(WHEN|IF|THE)\b")
+from .kiro_specs import _FORMAT_A, _FORMAT_B_HEADING, _FORMAT_B_ITEM
+from .test_discovery import discover_test_files, git_file_times, is_test_path
 
 
 class HauntAdapter:
@@ -107,30 +102,14 @@ class HauntAdapter:
     def _load_tests(self) -> List[TestFile]:
         """Auto-discover and load test files."""
         tests: List[TestFile] = []
-        test_roots: List[Path] = []
-
-        for name in ["tests", "test", "__tests__"]:
-            candidate = self.repo / name
-            if candidate.is_dir():
-                test_roots.append(candidate)
-
-        src_dir = self.repo / "src"
-        if src_dir.is_dir():
-            test_roots.append(src_dir)
-
-        for root in test_roots:
-            for pattern in ["*.py", "*.ts", "*.tsx", "*.js"]:
-                for p in root.rglob(pattern):
-                    if root.name == "src" and "test" not in p.name.lower():
-                        continue
-                    if ".venv" in p.parts or "node_modules" in p.parts:
-                        continue
-                    try:
-                        text = p.read_text(encoding="utf-8", errors="ignore")
-                        mtime = p.stat().st_mtime
-                        tests.append(TestFile(name=str(p), text=text, changed_at=mtime))
-                    except Exception:
-                        pass
+        times = git_file_times(self.repo)
+        for p in discover_test_files(self.repo):
+            try:
+                text = p.read_text(encoding="utf-8", errors="ignore")
+                rel = str(p.relative_to(self.repo))
+                tests.append(TestFile(name=rel, text=text, changed_at=times.get(rel) or p.stat().st_mtime))
+            except OSError:
+                pass
 
         # Determine feature names for PBT tag expansion
         criterion_details = self._load_criterion_details()
@@ -207,10 +186,12 @@ class HauntAdapter:
                 test_files: List[TestFile] = []
                 try:
                     t_result = subprocess.run(
-                        ["git", "-C", str(self.repo), "ls-tree", "-r", "--name-only", commit_hash, "tests/"],
+                        ["git", "-C", str(self.repo), "ls-tree", "-r", "--name-only", commit_hash],
                         capture_output=True, text=True, check=True,
                     )
-                    test_paths = [f for f in t_result.stdout.splitlines() if f.endswith(".py")]
+                    test_paths = [f for f in t_result.stdout.splitlines()
+                                  if is_test_path(Path(f)) and not any(
+                                      part in ("node_modules", "dist", "build", ".venv") for part in Path(f).parts)]
                 except subprocess.CalledProcessError:
                     test_paths = []
 

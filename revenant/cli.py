@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .adapters.fs_source import load_from_dirs
 from .adapters.git_source import list_commits, load_snapshot, GitError
+from .adapters.test_discovery import discover_test_files, git_file_times
 from .adapters.kiro_specs import load_kiro_contracts
 from .application.drift import CommitResult, render_bar, render_csv
 from .application.kiro_citation import expand_pbt_tags
@@ -113,24 +114,18 @@ def kiro_main(argv=None) -> int:
         print(f".kiro/specs directory not found: {specs_dir}", file=sys.stderr)
         return 2
 
-    # Determine test roots
+    # Determine test files: explicit --tests dirs, else auto-discover across the whole repo
     if a.tests:
         test_roots = [Path(d) for d in a.tests]
         for tr in test_roots:
             if not tr.is_dir():
                 print(f"Test directory not found: {tr}", file=sys.stderr)
                 return 2
+        test_paths = [p for tr in test_roots for p in discover_test_files(tr.resolve())
+                      ] or [p for tr in test_roots for p in tr.rglob("*") if p.is_file()]
     else:
-        # Default test roots: tests/, test/, __tests__/ under repo
-        test_roots = []
-        for name in ["tests", "test", "__tests__"]:
-            candidate = repo / name
-            if candidate.is_dir():
-                test_roots.append(candidate)
-        # Also add *test* files under repo/src/ with .py .ts .tsx .js extensions
-        src_dir = repo / "src"
-        if src_dir.is_dir():
-            test_roots.append(src_dir)
+        test_paths = discover_test_files(repo)
+    commit_times = git_file_times(repo)
 
     # Load contracts from .kiro/specs/*/requirements.md
     contracts = load_kiro_contracts(specs_dir, repo=repo)
@@ -141,22 +136,16 @@ def kiro_main(argv=None) -> int:
         if "#" in c.name:
             features.add(c.name.split("#")[0])
 
-    # Load test files
+    # Load test files (changed_at = last commit time when tracked by git, else mtime)
     tests: list[TestFile] = []
-    for root in test_roots:
-        for pattern in ["*.py", "*.ts", "*.tsx", "*.js"]:
-            for p in root.rglob(pattern):
-                # For src/ root, only include files with 'test' in the name
-                if root.name == "src" and "test" not in p.name.lower():
-                    continue
-                if ".venv" in p.parts or "node_modules" in p.parts:
-                    continue
-                try:
-                    text = p.read_text(encoding="utf-8", errors="ignore")
-                    mtime = p.stat().st_mtime
-                    tests.append(TestFile(name=str(p), text=text, changed_at=mtime))
-                except Exception:
-                    pass
+    for p in test_paths:
+        try:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            rel = str(p.resolve().relative_to(repo)) if str(p.resolve()).startswith(str(repo)) else str(p)
+            when = commit_times.get(rel) or p.stat().st_mtime
+            tests.append(TestFile(name=str(p), text=text, changed_at=when))
+        except OSError:
+            pass
 
     # Expand PBT tags
     tests = [expand_pbt_tags(list(features), t) for t in tests]

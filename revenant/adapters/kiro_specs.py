@@ -7,14 +7,14 @@ from typing import List, Optional, Tuple
 from ..domain.model import Contract
 
 # Format-A: lines like "1.1 WHEN ...", "1.2 IF ...", "2.3 THE SYSTEM SHALL ..."
-_FORMAT_A = re.compile(r"^(\d+\.\d+)\s+(WHEN|IF|THE)\b")
+_FORMAT_A = re.compile(r"^(\d+\.\d+)\s+(WHEN|IF|THE|WHILE|WHERE)\b")
 
 # Format-B heading: "### Requirement N" optionally followed by colon/em-dash and title
 # Examples: "### Requirement 1", "### Requirement 1: Title", "### Requirement 1 — Title"
 _FORMAT_B_HEADING = re.compile(r"^###\s+Requirement\s+(\d+)(?:\s*[:—\-].*)?$")
 
 # Format-B list item: "1. WHEN/IF/THE ..."
-_FORMAT_B_ITEM = re.compile(r"^(\d+)\.\s+(WHEN|IF|THE)\b")
+_FORMAT_B_ITEM = re.compile(r"^(\d+)\.\s+(WHEN|IF|THE|WHILE|WHERE)\b")
 
 
 def _parse_format_a(lines: List[str]) -> List[Tuple[str, int]]:

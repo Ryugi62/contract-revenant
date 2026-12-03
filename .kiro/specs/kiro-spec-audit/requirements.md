@@ -26,6 +26,8 @@ The `kiro-spec-audit` feature lets any Kiro user audit their own `.kiro/specs/` 
 
 2.3 WHEN a line has never been committed (new file not yet staged), THE SYSTEM SHALL treat the file's `mtime` as `changed_at` for that line.
 
+2.4 WHEN a test file is tracked by git, THE SYSTEM SHALL use the committer time of the last commit that touched it as its `changed_at` (a fresh clone resets every mtime, which would hide expiry); untracked files fall back to `mtime`.
+
 ### Requirement 3 — Citation rule for Kiro PBT tags
 
 3.1 WHEN a test file contains a tag of the form `Validates: Requirements x.y` (or `x.y, x.z, …`) AND also contains `Feature: <feature>`, THE SYSTEM SHALL treat the test as citing `<feature>#x.y` (and `<feature>#x.z`, etc.).
@@ -36,9 +38,11 @@ The `kiro-spec-audit` feature lets any Kiro user audit their own `.kiro/specs/` 
 
 3.4 THE SYSTEM SHALL implement the PBT-tag citation matching as a pure function in `application/` with no file-system or subprocess imports.
 
+3.5 WHEN tags are written in any comment style (`#`, `//`, ` * `, markdown bold `**Feature: x, Property n**`), THE SYSTEM SHALL recognise them, and each `Validates` tag SHALL bind to the nearest preceding `Feature` tag in the same file.
+
 ### Requirement 4 — CLI command
 
-4.1 WHEN the user runs `python3 -m revenant kiro <repo>`, THE SYSTEM SHALL discover contracts from `<repo>/.kiro/specs/*/requirements.md` and test files from the default test roots: `tests/`, `test/`, `__tests__/` under `<repo>`, plus any `*test*` files with extensions `.py`, `.ts`, `.tsx`, or `.js` found directly under `<repo>/src/`.
+4.1 WHEN the user runs `python3 -m revenant kiro <repo>`, THE SYSTEM SHALL discover contracts from `<repo>/.kiro/specs/*/requirements.md` and test files anywhere under `<repo>`: files named `test_*.py`, `*_test.py`, `*.test.*` or `*.spec.*` (`.py .ts .tsx .js .jsx .mjs .cjs`), plus any such source file inside a `tests/`, `test/`, `__tests__/` or `spec/` folder, skipping `node_modules`, `.git`, `dist`, `build`, virtualenvs and `.kiro`. (Revised 2026-12-03 after auditing public Kiroween repositories: most keep tests colocated or in nested packages.)
 
 4.2 WHEN the user supplies `--tests DIR [DIR ...]`, THE SYSTEM SHALL use those directories instead of the defaults.
 
