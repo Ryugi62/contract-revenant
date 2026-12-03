@@ -54,6 +54,8 @@ The `kiro-spec-audit` feature lets any Kiro user audit their own `.kiro/specs/` 
 
 4.6 WHEN `--loose` is supplied, THE SYSTEM SHALL use substring matching instead of word-boundary matching for explicit `<feature>#<id>` citations.
 
+4.7 WHEN `--max-ghost-pct P` is supplied and the ghost percentage is greater than P, THE SYSTEM SHALL exit with code 1 after printing the summary (so CI can fail a pull request that adds untested criteria); otherwise it SHALL exit 0.
+
 ### Requirement 5 — Property-based tests
 
 5.1 WHEN property-based tests run for kiro-spec-audit, THE SYSTEM SHALL use `hypothesis` to verify that `ghost_count + verified_count == N` holds for any random set of contracts and test files.

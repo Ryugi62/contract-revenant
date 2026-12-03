@@ -92,3 +92,10 @@
 - [x] 9.2 Verify the first output line is `"G of N acceptance criteria are ghosts (P%)"`.
 - [x] 9.3 Verify that `kiro-spec-audit#5.1`, `#5.2`, `#5.3` are **not** ghosts (the PBT tests cite them).
 - [x] 9.4 Record the self-audit result in a comment in `tests/test_kiro_cli.py`.
+
+## Task 10 — CI gate `--max-ghost-pct`
+
+- [ ] 10.1 Write a failing CLI test: ghost% above P exits 1, at or below P exits 0, summary line still printed.
+- [ ] 10.2 Implement `--max-ghost-pct` in `kiro_main`.
+- [ ] 10.3 Run the full suite.
+  - _Requirements: 4.7_
