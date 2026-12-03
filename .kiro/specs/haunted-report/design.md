@@ -349,7 +349,7 @@ def truncate_text(text: str, max_len: int = 90) -> str:
     return text[:max_len] + "…"
 ```
 
-Applied after escaping to prevent entity truncation.
+Applied to raw text before escaping, then the result is escaped; this ensures HTML entities never count toward the 90-character limit.
 
 **Grouping and Sorting**
 
@@ -572,7 +572,7 @@ User-triggered agent hook to fix ghosts:
   "version": "v1",
   "hooks": [{
     "name": "Exorcise Ghost Criteria",
-    "trigger": "SessionStart",
+    "trigger": "ManualButton",
     "matcher": "",
     "action": {
       "type": "agent",
@@ -587,7 +587,7 @@ User-triggered agent hook to fix ghosts:
 2. For each ghost, writes a test or adds validation tags to existing tests
 3. Reports the improvement
 
-**Note**: The ExorciseHook uses an agent action with injected instructions. The trigger is `SessionStart` but should only activate when explicitly invoked by the user (implementation detail for Kiro framework).
+**Note**: The ExorciseHook uses `ManualButton` trigger so it appears as a clickable button in the Kiro panel, not an automatic session hook.
 
 ## Error Handling
 

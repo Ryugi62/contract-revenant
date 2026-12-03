@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Exorcise Ghost Criteria",
+    "trigger": "ManualButton",
+    "matcher": "",
+    "action": {
+      "type": "agent",
+      "prompt": "List current ghost criteria by running `python3 -m revenant kiro . --list`. For each ghost criterion, either:\n1. Write a focused test that genuinely checks that criterion, or\n2. Add `Validates: Requirements <criterion_id>` and `Feature: <feature_name>` tags to an existing test that already checks the criterion.\n\nDo NOT add tags to tests that don't actually verify the criterion. After completing, rerun `python3 -m revenant kiro .` and report before/after ghost counts."
+    }
+  }]
+}

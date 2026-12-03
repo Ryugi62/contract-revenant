@@ -179,3 +179,45 @@ def kiro_main(argv=None) -> int:
             print(name)
 
     return 0
+
+
+def haunt_main(argv=None) -> int:
+    """haunt sub-command: generate self-contained HTML audit report."""
+    ap = argparse.ArgumentParser(
+        prog="revenant haunt",
+        description="Generate a self-contained HTML audit report with drift visualization",
+    )
+    ap.add_argument("repo", help="Repository root path")
+    ap.add_argument("--out", required=True, metavar="PATH", help="Output HTML file path")
+    ap.add_argument(
+        "--commits", type=int, default=10, metavar="N",
+        help="Number of commits for drift curve (default: 10)",
+    )
+    ap.add_argument("--loose", action="store_true", help="Use substring matching instead of word boundaries")
+    a = ap.parse_args(argv)
+
+    repo = Path(a.repo).resolve()
+    if not repo.is_dir():
+        print(f"Repository path not found: {repo}", file=sys.stderr)
+        return 2
+
+    try:
+        from .adapters.haunt_data import HauntAdapter
+        adapter = HauntAdapter(repo)
+        data = adapter.load_haunt_data(commits=a.commits, loose=a.loose)
+    except Exception as e:
+        print(f"Error loading audit data: {e}", file=sys.stderr)
+        return 1
+
+    from .application.haunt import render_haunt_report
+    html = render_haunt_report(data)
+
+    out_path = Path(a.out)
+    try:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html, encoding="utf-8")
+    except Exception as e:
+        print(f"Error writing output file: {e}", file=sys.stderr)
+        return 1
+
+    return 0
