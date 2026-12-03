@@ -215,3 +215,37 @@ def haunt_main(argv=None) -> int:
         return 1
 
     return 0
+
+
+def report_main(argv=None) -> int:
+    """report 서브커맨드: 감사 1회를 자족형 HTML 한 장으로 (.kiro/specs/html-report)."""
+    import datetime
+    from .application.html_report import headline, parse_drift_csv, redact, render_html
+
+    ap = argparse.ArgumentParser(prog="revenant report", description="Write the audit as one self-contained HTML page")
+    ap.add_argument("specs", help="folder with SPEC-*.md")
+    ap.add_argument("tests", help="folder with test_*.py")
+    ap.add_argument("--out", required=True, metavar="FILE", help="HTML file to write")
+    ap.add_argument("--git", metavar="REPO", help="use last git commit time instead of file mtime")
+    ap.add_argument("--loose", action="store_true", help="plain substring citation")
+    ap.add_argument("--spec-depth", type=int, default=None, help="max spec search depth")
+    ap.add_argument("--drift-csv", metavar="CSV", help="CSV written by `revenant drift-curve`")
+    ap.add_argument("--title", default="Contract Revenant report", help="page title")
+    ap.add_argument("--redact", action="store_true", help="replace contract names with contract-NNN")
+    a = ap.parse_args(argv)
+    for d in (a.specs, a.tests):
+        if not Path(d).is_dir():
+            print("folder not found: %s" % d, file=sys.stderr)
+            return 2
+    contracts, tests = load_from_dirs(Path(a.specs), Path(a.tests),
+                                      Path(a.git) if a.git else None, a.spec_depth)
+    rep = audit(contracts, tests, loose=a.loose)
+    if a.redact:
+        rep = redact(rep)
+    rows = parse_drift_csv(Path(a.drift_csv).read_text(encoding="utf-8")) if a.drift_csv else None
+    stamp = datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_html(rep, a.title, rows, generated_at=stamp), encoding="utf-8")
+    print(headline(rep))
+    return 0
