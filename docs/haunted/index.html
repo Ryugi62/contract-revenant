@@ -14,7 +14,7 @@
     --color-heading: #e8ecf4;
     --color-accent: #7c5cbf;
     --color-ghost: #9e6b4a;
-    --color-expired: #5a8a6e;
+    --color-expired: #e0b04a;  /* candle flame, 9.5:1 on --color-bg (Requirement 14.6) */
 }
 
 * {
@@ -122,7 +122,7 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 20px;
-    margin: -1rem 0 2rem;
+    margin: 0 0 2rem;
 }
 
 a {
@@ -173,6 +173,68 @@ a {
     margin-top: 0;
 }
 
+details.more {
+    margin-top: 0.5rem;
+    text-align: left;
+}
+
+details.more summary {
+    cursor: pointer;
+    color: #b9a3e8;
+    font-weight: normal;
+    font-size: 0.85rem;
+}
+
+.run-cta {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+}
+
+.cta {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cta:hover, .cta:focus-visible {
+    background-color: #6a4aab;
+}
+
+footer {
+    margin-top: 2rem;
+    padding: 1.5rem 0 4rem;
+    border-top: 1px solid var(--color-border);
+}
+
+footer code {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    background-color: var(--color-surface);
+    overflow-x: auto;
+}
+
+.to-top:hover, .to-top:focus-visible {
+    background-color: #6a4aab;
+    color: #ffffff;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+    section {
+        padding: 1rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         animation: none !important;
@@ -189,8 +251,9 @@ a {
 <main>
 
 <section class="hero">
-    <p class="hero-line">94 of 125 acceptance criteria are ghosts (75.2%)</p>
-    <p class="test-count">20 test files scanned</p>
+    <p class="hero-line">94 of 132 acceptance criteria are ghosts (71.2%)</p>
+    <p class="test-count">21 test files scanned</p>
+    <p class="run-cta"><a class="cta" href="https://github.com/Ryugi62/contract-revenant">Run it on your repo</a> <a href="#run">one command</a></p>
 </section>
 
 <nav class="jump" aria-label="Sections"><a href="#graveyard">Graveyard</a><a href="#candles">Candles</a><a href="#drift-curve">Drift curve</a><a href="#exorcise">How to exorcise</a></nav>
@@ -202,7 +265,7 @@ a {
 <ul>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#1.1</span>
-<span class="criterion-text">WHEN the user runs `revenant drift-curve specs tests --repo &lt;path&gt;` THE SYSTEM SHALL audit…</span>
+<span class="criterion-text">WHEN the user runs `revenant drift-curve specs tests --repo &lt;path&gt;` THE SYSTEM SHALL audit…</span><details class="more"><summary>Read all</summary><p>WHEN the user runs `revenant drift-curve specs tests --repo &lt;path&gt;` THE SYSTEM SHALL audit up to N commits (default 10) of that git repository, starting from the newest commit.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#1.2</span>
@@ -210,27 +273,27 @@ a {
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#1.3</span>
-<span class="criterion-text">WHEN the repository has fewer than N commits THE SYSTEM SHALL audit every existing commit …</span>
+<span class="criterion-text">WHEN the repository has fewer than N commits THE SYSTEM SHALL audit every existing commit …</span><details class="more"><summary>Read all</summary><p>WHEN the repository has fewer than N commits THE SYSTEM SHALL audit every existing commit and run without an error.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#1.4</span>
-<span class="criterion-text">WHEN reading contract and test files at each commit THE SYSTEM SHALL read file contents wi…</span>
+<span class="criterion-text">WHEN reading contract and test files at each commit THE SYSTEM SHALL read file contents wi…</span><details class="more"><summary>Read all</summary><p>WHEN reading contract and test files at each commit THE SYSTEM SHALL read file contents with `git show &lt;hash&gt;:&lt;path&gt;` and never check out the working directory.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#1.5</span>
-<span class="criterion-text">WHEN a commit has no contract files or no test files THE SYSTEM SHALL record ghost_count a…</span>
+<span class="criterion-text">WHEN a commit has no contract files or no test files THE SYSTEM SHALL record ghost_count a…</span><details class="more"><summary>Read all</summary><p>WHEN a commit has no contract files or no test files THE SYSTEM SHALL record ghost_count and expired_count as 0 for that commit and continue.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#2.1</span>
-<span class="criterion-text">WHEN the file list and contents of a commit are ready THE SYSTEM SHALL call the existing `…</span>
+<span class="criterion-text">WHEN the file list and contents of a commit are ready THE SYSTEM SHALL call the existing `…</span><details class="more"><summary>Read all</summary><p>WHEN the file list and contents of a commit are ready THE SYSTEM SHALL call the existing `audit()` function unchanged to get ghost_count and expired_count.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#2.2</span>
-<span class="criterion-text">THE SYSTEM SHALL NOT add git, filesystem, or subprocess code to the domain layer (domain/)…</span>
+<span class="criterion-text">THE SYSTEM SHALL NOT add git, filesystem, or subprocess code to the domain layer (domain/)…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL NOT add git, filesystem, or subprocess code to the domain layer (domain/).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#3.1</span>
-<span class="criterion-text">WHEN the audit finishes THE SYSTEM SHALL produce a CSV with the header `commit_hash,commit…</span>
+<span class="criterion-text">WHEN the audit finishes THE SYSTEM SHALL produce a CSV with the header `commit_hash,commit…</span><details class="more"><summary>Read all</summary><p>WHEN the audit finishes THE SYSTEM SHALL produce a CSV with the header `commit_hash,commit_date,ghost_count,expired_count`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#3.2</span>
@@ -246,15 +309,15 @@ a {
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#3.5</span>
-<span class="criterion-text">WHEN recording commit_date THE SYSTEM SHALL use ISO 8601 (e.g. `2024-03-15T09:00:00+09:00`…</span>
+<span class="criterion-text">WHEN recording commit_date THE SYSTEM SHALL use ISO 8601 (e.g. `2024-03-15T09:00:00+09:00`…</span><details class="more"><summary>Read all</summary><p>WHEN recording commit_date THE SYSTEM SHALL use ISO 8601 (e.g. `2024-03-15T09:00:00+09:00`).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#4.1</span>
-<span class="criterion-text">WHEN the audit finishes THE SYSTEM SHALL print one bar line per commit to the terminal (st…</span>
+<span class="criterion-text">WHEN the audit finishes THE SYSTEM SHALL print one bar line per commit to the terminal (st…</span><details class="more"><summary>Read all</summary><p>WHEN the audit finishes THE SYSTEM SHALL print one bar line per commit to the terminal (stderr).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#4.2</span>
-<span class="criterion-text">THE SYSTEM SHALL print each line as `&lt;short_hash&gt; &lt;date&gt; &lt;ghost_bar&gt;&lt;expired_bar&gt; G:&lt;ghost…</span>
+<span class="criterion-text">THE SYSTEM SHALL print each line as `&lt;short_hash&gt; &lt;date&gt; &lt;ghost_bar&gt;&lt;expired_bar&gt; G:&lt;ghost…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL print each line as `&lt;short_hash&gt; &lt;date&gt; &lt;ghost_bar&gt;&lt;expired_bar&gt; G:&lt;ghost_count&gt; E:&lt;expired_count&gt;`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#4.3</span>
@@ -262,39 +325,39 @@ a {
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#4.4</span>
-<span class="criterion-text">WHEN computing bar width THE SYSTEM SHALL normalise to the largest ghost_count / expired_c…</span>
+<span class="criterion-text">WHEN computing bar width THE SYSTEM SHALL normalise to the largest ghost_count / expired_c…</span><details class="more"><summary>Read all</summary><p>WHEN computing bar width THE SYSTEM SHALL normalise to the largest ghost_count / expired_count of the run and use at most 20 cells.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#4.5</span>
-<span class="criterion-text">WHEN both ghost_count and expired_count are 0 THE SYSTEM SHALL leave the bar empty and pri…</span>
+<span class="criterion-text">WHEN both ghost_count and expired_count are 0 THE SYSTEM SHALL leave the bar empty and pri…</span><details class="more"><summary>Read all</summary><p>WHEN both ghost_count and expired_count are 0 THE SYSTEM SHALL leave the bar empty and print `G:0 E:0`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#4.6</span>
-<span class="criterion-text">THE SYSTEM SHALL print a legend (`▓=ghost ░=expired`) as the first line of the terminal ba…</span>
+<span class="criterion-text">THE SYSTEM SHALL print a legend (`▓=ghost ░=expired`) as the first line of the terminal ba…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL print a legend (`▓=ghost ░=expired`) as the first line of the terminal bars.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#5.1</span>
-<span class="criterion-text">WHEN the user runs `revenant drift-curve specs tests` THE SYSTEM SHALL treat `specs` as th…</span>
+<span class="criterion-text">WHEN the user runs `revenant drift-curve specs tests` THE SYSTEM SHALL treat `specs` as th…</span><details class="more"><summary>Read all</summary><p>WHEN the user runs `revenant drift-curve specs tests` THE SYSTEM SHALL treat `specs` as the folder with SPEC-*.md files and `tests` as the folder with test_*.py files.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#5.2</span>
-<span class="criterion-text">WHEN the `--repo &lt;path&gt;` option is given THE SYSTEM SHALL use that path as the git reposit…</span>
+<span class="criterion-text">WHEN the `--repo &lt;path&gt;` option is given THE SYSTEM SHALL use that path as the git reposit…</span><details class="more"><summary>Read all</summary><p>WHEN the `--repo &lt;path&gt;` option is given THE SYSTEM SHALL use that path as the git repository root.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#5.3</span>
-<span class="criterion-text">WHEN the `--repo` option is absent THE SYSTEM SHALL treat the specs path as the git reposi…</span>
+<span class="criterion-text">WHEN the `--repo` option is absent THE SYSTEM SHALL treat the specs path as the git reposi…</span><details class="more"><summary>Read all</summary><p>WHEN the `--repo` option is absent THE SYSTEM SHALL treat the specs path as the git repository root.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#5.4</span>
-<span class="criterion-text">WHEN the specs or tests path is not an existing directory THE SYSTEM SHALL print an error …</span>
+<span class="criterion-text">WHEN the specs or tests path is not an existing directory THE SYSTEM SHALL print an error …</span><details class="more"><summary>Read all</summary><p>WHEN the specs or tests path is not an existing directory THE SYSTEM SHALL print an error to stderr and return exit code 2.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#5.5</span>
-<span class="criterion-text">WHEN a git command fails THE SYSTEM SHALL print the error to stderr and return exit code 1…</span>
+<span class="criterion-text">WHEN a git command fails THE SYSTEM SHALL print the error to stderr and return exit code 1…</span><details class="more"><summary>Read all</summary><p>WHEN a git command fails THE SYSTEM SHALL print the error to stderr and return exit code 1.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">drift-curve#6.1</span>
-<span class="criterion-text">THE SYSTEM SHALL keep every module in the `domain/` package free of `subprocess`, `pathlib…</span>
+<span class="criterion-text">THE SYSTEM SHALL keep every module in the `domain/` package free of `subprocess`, `pathlib…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL keep every module in the `domain/` package free of `subprocess`, `pathlib`, `os`, `io`, and git imports (enforced by the existing `test_purity` test).</p></details>
 </li>
 </ul>
 </details>
@@ -303,115 +366,71 @@ a {
 <ul>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.1</span>
-<span class="criterion-text">WHEN the user runs `python3 -m revenant haunt &lt;repo&gt; --out &lt;path&gt;`, THE CLI SHALL load con…</span>
+<span class="criterion-text">WHEN the user runs `python3 -m revenant haunt &lt;repo&gt; --out &lt;path&gt;`, THE CLI SHALL load con…</span><details class="more"><summary>Read all</summary><p>WHEN the user runs `python3 -m revenant haunt &lt;repo&gt; --out &lt;path&gt;`, THE CLI SHALL load contracts from `&lt;repo&gt;/.kiro/specs/*/requirements.md`, load test files from `&lt;repo&gt;`, compute ghost and expired criteria, render the HTML report, and write the result to `&lt;path&gt;`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.2</span>
-<span class="criterion-text">WHEN `--commits N` is omitted, THE CLI SHALL default to the last 10 commits for the drift …</span>
+<span class="criterion-text">WHEN `--commits N` is omitted, THE CLI SHALL default to the last 10 commits for the drift …</span><details class="more"><summary>Read all</summary><p>WHEN `--commits N` is omitted, THE CLI SHALL default to the last 10 commits for the drift curve.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.3</span>
-<span class="criterion-text">WHEN `--commits N` is provided with a positive integer N, THE CLI SHALL use exactly N comm…</span>
+<span class="criterion-text">WHEN `--commits N` is provided with a positive integer N, THE CLI SHALL use exactly N comm…</span><details class="more"><summary>Read all</summary><p>WHEN `--commits N` is provided with a positive integer N, THE CLI SHALL use exactly N commits for the drift curve.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.4</span>
-<span class="criterion-text">IF `&lt;repo&gt;` does not exist or is not a directory, THEN THE CLI SHALL exit with a non-zero …</span>
+<span class="criterion-text">IF `&lt;repo&gt;` does not exist or is not a directory, THEN THE CLI SHALL exit with a non-zero …</span><details class="more"><summary>Read all</summary><p>IF `&lt;repo&gt;` does not exist or is not a directory, THEN THE CLI SHALL exit with a non-zero status code and print a human-readable error message to stderr.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.5</span>
-<span class="criterion-text">IF `&lt;path&gt;` cannot be written (permission denied or missing parent directory), THEN THE CL…</span>
+<span class="criterion-text">IF `&lt;path&gt;` cannot be written (permission denied or missing parent directory), THEN THE CL…</span><details class="more"><summary>Read all</summary><p>IF `&lt;path&gt;` cannot be written (permission denied or missing parent directory), THEN THE CLI SHALL exit with a non-zero status code and print a human-readable error message to stderr.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#1.6</span>
-<span class="criterion-text">THE CLI SHALL write the rendered HTML string produced by HauntRenderer to `&lt;path&gt;` and per…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#10.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL HTML-escape all string values derived from external sources (crite…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#10.2</span>
-<span class="criterion-text">WHEN a criterion sentence contains the characters `&lt;`, `&gt;`, `&amp;`, or `&quot;`, THE HauntRenderer…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#10.3</span>
-<span class="criterion-text">THE test suite SHALL include at least one test case where a criterion text containing `&lt;sc…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#11.1</span>
-<span class="criterion-text">THE SaveHook SHALL be configured as a `PostFileSave` Kiro hook with a matcher regex that m…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#11.2</span>
-<span class="criterion-text">WHEN a `requirements.md` file is saved, THE SaveHook SHALL run `python3 -m revenant kiro .…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#11.4</span>
-<span class="criterion-text">WHEN triggered, THE ExorciseHook SHALL read the finished task's `_Requirements_` line, fir…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#11.5</span>
-<span class="criterion-text">WHEN the ExorciseHook completes, THE ExorciseHook SHALL rerun `python3 -m revenant kiro .`…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#12.1</span>
-<span class="criterion-text">THE HauntRenderer (in `revenant/application/`) SHALL NOT import `os`, `subprocess`, `pathl…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#12.2</span>
-<span class="criterion-text">THE HauntAdapter (in `revenant/adapters/`) SHALL NOT import from `revenant.application.hau…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#12.3</span>
-<span class="criterion-text">THE CLI (`revenant/cli.py`) SHALL be the only module that calls both HauntAdapter and Haun…</span>
-</li>
-<li class="tombstone">
-<span class="criterion-id">haunted-report#12.4</span>
-<span class="criterion-text">THE existing `test_purity.py` suite SHALL continue to pass after the haunted-report implem…</span>
+<span class="criterion-text">THE CLI SHALL write the rendered HTML string produced by HauntRenderer to `&lt;path&gt;` and per…</span><details class="more"><summary>Read all</summary><p>THE CLI SHALL write the rendered HTML string produced by HauntRenderer to `&lt;path&gt;` and perform no other HTML construction.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL return a valid HTML string that contains all CSS inline, requires …</span>
+<span class="criterion-text">THE HauntRenderer SHALL return a valid HTML string that contains all CSS inline, requires …</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL return a valid HTML string that contains all CSS inline, requires no external stylesheets, scripts, or fonts, and renders correctly in a browser with no network access.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.2</span>
-<span class="criterion-text">THE HauntRenderer SHALL use only inline SVG for charts; THE HauntRenderer SHALL NOT use `&lt;…</span>
+<span class="criterion-text">THE HauntRenderer SHALL use only inline SVG for charts; THE HauntRenderer SHALL NOT use `&lt;…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL use only inline SVG for charts; THE HauntRenderer SHALL NOT use `&lt;canvas&gt;`, `&lt;img src=&quot;…&quot;&gt;`, or any external chart library reference.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.3</span>
-<span class="criterion-text">THE HauntRenderer SHALL NOT include any `&lt;script&gt;` elements; the report SHALL be fully rea…</span>
+<span class="criterion-text">THE HauntRenderer SHALL NOT include any `&lt;script&gt;` elements; the report SHALL be fully rea…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL NOT include any `&lt;script&gt;` elements; the report SHALL be fully readable without JavaScript.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.4</span>
-<span class="criterion-text">THE HauntRenderer SHALL apply the dark palette: background `#0d0f14`, surface `#1a1d26`, b…</span>
+<span class="criterion-text">THE HauntRenderer SHALL apply the dark palette: background `#0d0f14`, surface `#1a1d26`, b…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL apply the dark palette: background `#0d0f14`, surface `#1a1d26`, border `#2e3245`, body text `#c8cdd8`, heading text `#e8ecf4`, accent `#7c5cbf`, ghost indicator `#9e6b4a`, expired indicator `#e0b04a` (candle flame; was moss green `#5a8a6e`, which the live report uses for &quot;trusted&quot; — revised 2026-12-04).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#2.6</span>
-<span class="criterion-text">WHEN a user's browser signals `prefers-reduced-motion: reduce`, THE HauntRenderer SHALL re…</span>
+<span class="criterion-text">WHEN a user's browser signals `prefers-reduced-motion: reduce`, THE HauntRenderer SHALL re…</span><details class="more"><summary>Read all</summary><p>WHEN a user's browser signals `prefers-reduced-motion: reduce`, THE HauntRenderer SHALL replace any animated element with an instant state change via a `@media (prefers-reduced-motion: reduce)` CSS rule that sets `animation: none` and `transition: none`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#3.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL render the HeroLine as the first visible element of the report bod…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render the HeroLine as the first visible element of the report bod…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render the HeroLine as the first visible element of the report body, before all other sections.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#3.2</span>
-<span class="criterion-text">THE HauntRenderer SHALL render the HeroLine text as &quot;G of N acceptance criteria are ghosts…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render the HeroLine text as &quot;G of N acceptance criteria are ghosts…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render the HeroLine text as &quot;G of N acceptance criteria are ghosts (P%)&quot; where G is the ghost count, N is the total criterion count, and P is `G / N * 100` rounded to one decimal place.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#3.3</span>
-<span class="criterion-text">THE HauntRenderer SHALL render, immediately after the HeroLine, the number of test files s…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render, immediately after the HeroLine, the number of test files s…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render, immediately after the HeroLine, the number of test files scanned in the form &quot;T test files scanned&quot; (the old wording &quot;T tests found&quot; read as a test-case count and understated the gap).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#3.4</span>
-<span class="criterion-text">WHEN the total criterion count N is zero, THE HauntRenderer SHALL render the HeroLine as &quot;…</span>
+<span class="criterion-text">WHEN the total criterion count N is zero, THE HauntRenderer SHALL render the HeroLine as &quot;…</span><details class="more"><summary>Read all</summary><p>WHEN the total criterion count N is zero, THE HauntRenderer SHALL render the HeroLine as &quot;0 of 0 acceptance criteria are ghosts (0.0%)&quot; without dividing by zero.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL render one tombstone element for each GhostCriterion, displaying t…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render one tombstone element for each GhostCriterion, displaying t…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render one tombstone element for each GhostCriterion, displaying the criterion id and CriterionText.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.2</span>
-<span class="criterion-text">THE HauntRenderer SHALL group tombstones by feature name, with each group labelled by its …</span>
+<span class="criterion-text">THE HauntRenderer SHALL group tombstones by feature name, with each group labelled by its …</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL group tombstones by feature name, with each group labelled by its feature name.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.3</span>
@@ -419,35 +438,35 @@ a {
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.4</span>
-<span class="criterion-text">THE HauntRenderer SHALL order tombstones within a group by criterion id in ascending lexic…</span>
+<span class="criterion-text">THE HauntRenderer SHALL order tombstones within a group by criterion id in ascending lexic…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL order tombstones within a group by criterion id in ascending lexicographic order.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.5</span>
-<span class="criterion-text">WHEN there are no GhostCriteria, THE HauntRenderer SHALL render the graveyard section with…</span>
+<span class="criterion-text">WHEN there are no GhostCriteria, THE HauntRenderer SHALL render the graveyard section with…</span><details class="more"><summary>Read all</summary><p>WHEN there are no GhostCriteria, THE HauntRenderer SHALL render the graveyard section with the message &quot;No ghosts — all criteria are cited by at least one test.&quot;</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.6</span>
-<span class="criterion-text">THE HauntRenderer SHALL truncate CriterionText to at most 90 characters, appending &quot;…&quot; whe…</span>
+<span class="criterion-text">THE HauntRenderer SHALL truncate CriterionText to at most 90 characters, appending &quot;…&quot; whe…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL truncate CriterionText to at most 90 characters, appending &quot;…&quot; when the original text exceeds 90 characters.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#4.7</span>
-<span class="criterion-text">THE HauntRenderer SHALL HTML-escape all CriterionText before inserting it into the output,…</span>
+<span class="criterion-text">THE HauntRenderer SHALL HTML-escape all CriterionText before inserting it into the output,…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL HTML-escape all CriterionText before inserting it into the output, replacing `&amp;` with `&amp;amp;`, `&lt;` with `&amp;lt;`, `&gt;` with `&amp;gt;`, and `&quot;` with `&amp;quot;`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#5.1</span>
-<span class="criterion-text">THE HauntAdapter SHALL parse each acceptance criterion line from `requirements.md` and rec…</span>
+<span class="criterion-text">THE HauntAdapter SHALL parse each acceptance criterion line from `requirements.md` and rec…</span><details class="more"><summary>Read all</summary><p>THE HauntAdapter SHALL parse each acceptance criterion line from `requirements.md` and record the full criterion sentence text alongside the criterion id and `changed_at` value.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#5.2</span>
-<span class="criterion-text">WHEN a criterion line begins with a list marker (e.g., `1.`, `1.1`), THE HauntAdapter SHAL…</span>
+<span class="criterion-text">WHEN a criterion line begins with a list marker (e.g., `1.`, `1.1`), THE HauntAdapter SHAL…</span><details class="more"><summary>Read all</summary><p>WHEN a criterion line begins with a list marker (e.g., `1.`, `1.1`), THE HauntAdapter SHALL strip the marker and leading whitespace before storing CriterionText.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#5.3</span>
-<span class="criterion-text">THE HauntAdapter SHALL store CriterionText as the full sentence with no length truncation;…</span>
+<span class="criterion-text">THE HauntAdapter SHALL store CriterionText as the full sentence with no length truncation;…</span><details class="more"><summary>Read all</summary><p>THE HauntAdapter SHALL store CriterionText as the full sentence with no length truncation; truncation is the renderer's responsibility.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#6.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL render one entry per ExpiredCriterion showing the criterion id, Cr…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render one entry per ExpiredCriterion showing the criterion id, Cr…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render one entry per ExpiredCriterion showing the criterion id, CriterionText (truncated and escaped per Requirement 4 rules), and ExpiryGap in whole days.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#6.2</span>
@@ -459,43 +478,43 @@ a {
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#6.4</span>
-<span class="criterion-text">WHEN there are no ExpiredCriteria, THE HauntRenderer SHALL render the candles section with…</span>
+<span class="criterion-text">WHEN there are no ExpiredCriteria, THE HauntRenderer SHALL render the candles section with…</span><details class="more"><summary>Read all</summary><p>WHEN there are no ExpiredCriteria, THE HauntRenderer SHALL render the candles section with the message &quot;No expired criteria.&quot;</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#7.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL render one inline SVG line chart showing ghost count and expired c…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render one inline SVG line chart showing ghost count and expired c…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render one inline SVG line chart showing ghost count and expired count as separate lines across N data points (one per commit), where N is supplied by the caller.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#7.2</span>
-<span class="criterion-text">THE HauntRenderer SHALL draw the ghost line using colour `#9e6b4a` and the expired line us…</span>
+<span class="criterion-text">THE HauntRenderer SHALL draw the ghost line using colour `#9e6b4a` and the expired line us…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL draw the ghost line using colour `#9e6b4a` and the expired line using colour `#e0b04a`, dashed (revised 2026-12-04, see Requirement 14).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#7.3</span>
-<span class="criterion-text">THE HauntRenderer SHALL render axes and axis labels; axis label text SHALL meet WCAG AA co…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render axes and axis labels; axis label text SHALL meet WCAG AA co…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render axes and axis labels; axis label text SHALL meet WCAG AA contrast (≥ 4.5 : 1) against the chart background.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#7.4</span>
-<span class="criterion-text">WHEN N is 1 or fewer data points are available, THE HauntRenderer SHALL render the chart w…</span>
+<span class="criterion-text">WHEN N is 1 or fewer data points are available, THE HauntRenderer SHALL render the chart w…</span><details class="more"><summary>Read all</summary><p>WHEN N is 1 or fewer data points are available, THE HauntRenderer SHALL render the chart with the available data points and SHALL NOT raise an error or omit the section.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#7.5</span>
-<span class="criterion-text">THE HauntRenderer SHALL accept a list of `CommitResult` values (reusing the existing `Comm…</span>
+<span class="criterion-text">THE HauntRenderer SHALL accept a list of `CommitResult` values (reusing the existing `Comm…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL accept a list of `CommitResult` values (reusing the existing `CommitResult` dataclass from `application/drift.py`) as the data source for the drift curve.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#7.6</span>
-<span class="criterion-text">THE HauntAdapter SHALL compute the drift curve data by running the Kiro adapter audit at e…</span>
+<span class="criterion-text">THE HauntAdapter SHALL compute the drift curve data by running the Kiro adapter audit at e…</span><details class="more"><summary>Read all</summary><p>THE HauntAdapter SHALL compute the drift curve data by running the Kiro adapter audit at each of the last N commits using git, producing one `CommitResult` per commit in chronological order.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#8.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL render a visually distinct box containing the exorcise guide after…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render a visually distinct box containing the exorcise guide after…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render a visually distinct box containing the exorcise guide after the drift curve section.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#8.3</span>
-<span class="criterion-text">THE HauntRenderer SHALL render the guide box using the accent colour `#7c5cbf` as a border…</span>
+<span class="criterion-text">THE HauntRenderer SHALL render the guide box using the accent colour `#7c5cbf` as a border…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL render the guide box using the accent colour `#7c5cbf` as a border or highlight, distinguishing it from the surface colour `#1a1d26`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#9.1</span>
-<span class="criterion-text">THE HauntRenderer SHALL accept only plain Python data as input (counts, lists of dataclass…</span>
+<span class="criterion-text">THE HauntRenderer SHALL accept only plain Python data as input (counts, lists of dataclass…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL accept only plain Python data as input (counts, lists of dataclass instances, strings) and return an HTML string; THE HauntRenderer SHALL NOT read files, run subprocesses, or make network calls.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#9.2</span>
@@ -503,7 +522,51 @@ a {
 </li>
 <li class="tombstone">
 <span class="criterion-id">haunted-report#9.3</span>
-<span class="criterion-text">THE HauntRenderer SHALL be located in `revenant/application/` and SHALL NOT import from `r…</span>
+<span class="criterion-text">THE HauntRenderer SHALL be located in `revenant/application/` and SHALL NOT import from `r…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL be located in `revenant/application/` and SHALL NOT import from `revenant.adapters` or `revenant.cli`.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#10.1</span>
+<span class="criterion-text">THE HauntRenderer SHALL HTML-escape all string values derived from external sources (crite…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer SHALL HTML-escape all string values derived from external sources (criterion text, feature names, criterion ids) before inserting them into the HTML output.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#10.2</span>
+<span class="criterion-text">WHEN a criterion sentence contains the characters `&lt;`, `&gt;`, `&amp;`, or `&quot;`, THE HauntRenderer…</span><details class="more"><summary>Read all</summary><p>WHEN a criterion sentence contains the characters `&lt;`, `&gt;`, `&amp;`, or `&quot;`, THE HauntRenderer SHALL render those characters as their HTML entities (`&amp;lt;`, `&amp;gt;`, `&amp;amp;`, `&amp;quot;`) in the output HTML source.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#10.3</span>
+<span class="criterion-text">THE test suite SHALL include at least one test case where a criterion text containing `&lt;sc…</span><details class="more"><summary>Read all</summary><p>THE test suite SHALL include at least one test case where a criterion text containing `&lt;script&gt;alert(1)&lt;/script&gt;` is passed to HauntRenderer and the test asserts the literal string `&lt;script&gt;` does NOT appear in the output.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#11.1</span>
+<span class="criterion-text">THE SaveHook SHALL be configured as a `PostFileSave` Kiro hook with a matcher regex that m…</span><details class="more"><summary>Read all</summary><p>THE SaveHook SHALL be configured as a `PostFileSave` Kiro hook with a matcher regex that matches the pattern `\.kiro/specs/.*/requirements\.md`.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#11.2</span>
+<span class="criterion-text">WHEN a `requirements.md` file is saved, THE SaveHook SHALL run `python3 -m revenant kiro .…</span><details class="more"><summary>Read all</summary><p>WHEN a `requirements.md` file is saved, THE SaveHook SHALL run `python3 -m revenant kiro .` in the workspace root so that newly added criteria appear as ghost citations immediately.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#11.4</span>
+<span class="criterion-text">WHEN triggered, THE ExorciseHook SHALL read the finished task's `_Requirements_` line, fir…</span><details class="more"><summary>Read all</summary><p>WHEN triggered, THE ExorciseHook SHALL read the finished task's `_Requirements_` line, first run `python3 -m revenant kiro . --list` to enumerate current ghost criteria, then for each ghost criterion either write a focused test that genuinely checks the criterion or add `Validates: Requirements &lt;criterion_id&gt;` and `Feature: &lt;feature_name&gt;` tags to an existing test that genuinely checks the criterion, and SHALL NOT add tags to a test that does not check the criterion.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#11.5</span>
+<span class="criterion-text">WHEN the ExorciseHook completes, THE ExorciseHook SHALL rerun `python3 -m revenant kiro .`…</span><details class="more"><summary>Read all</summary><p>WHEN the ExorciseHook completes, THE ExorciseHook SHALL rerun `python3 -m revenant kiro .` and report the before and after ghost counts to the user.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#12.1</span>
+<span class="criterion-text">THE HauntRenderer (in `revenant/application/`) SHALL NOT import `os`, `subprocess`, `pathl…</span><details class="more"><summary>Read all</summary><p>THE HauntRenderer (in `revenant/application/`) SHALL NOT import `os`, `subprocess`, `pathlib`, or any network library.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#12.2</span>
+<span class="criterion-text">THE HauntAdapter (in `revenant/adapters/`) SHALL NOT import from `revenant.application.hau…</span><details class="more"><summary>Read all</summary><p>THE HauntAdapter (in `revenant/adapters/`) SHALL NOT import from `revenant.application.haunt` or `revenant.cli`.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#12.3</span>
+<span class="criterion-text">THE CLI (`revenant/cli.py`) SHALL be the only module that calls both HauntAdapter and Haun…</span><details class="more"><summary>Read all</summary><p>THE CLI (`revenant/cli.py`) SHALL be the only module that calls both HauntAdapter and HauntRenderer, wires the data, and writes the output file.</p></details>
+</li>
+<li class="tombstone">
+<span class="criterion-id">haunted-report#12.4</span>
+<span class="criterion-text">THE existing `test_purity.py` suite SHALL continue to pass after the haunted-report implem…</span><details class="more"><summary>Read all</summary><p>THE existing `test_purity.py` suite SHALL continue to pass after the haunted-report implementation is added, confirming that `revenant/domain/` contains no new I/O imports.</p></details>
 </li>
 </ul>
 </details>
@@ -512,7 +575,7 @@ a {
 <ul>
 <li class="tombstone">
 <span class="criterion-id">html-report#1.4</span>
-<span class="criterion-text">WHEN the report is rendered and the total is above 0, THE SYSTEM SHALL show, directly unde…</span>
+<span class="criterion-text">WHEN the report is rendered and the total is above 0, THE SYSTEM SHALL show, directly unde…</span><details class="more"><summary>Read all</summary><p>WHEN the report is rendered and the total is above 0, THE SYSTEM SHALL show, directly under the headline, one horizontal bar split into three states — Trusted (verified and not expired), Expired, Ghost — each with its own colour, count and percentage label, segment widths proportional to the counts.</p></details>
 </li>
 </ul>
 </details>
@@ -521,75 +584,75 @@ a {
 <ul>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#1.1</span>
-<span class="criterion-text">WHEN the adapter reads a `requirements.md` file, THE SYSTEM SHALL extract criterion ids fr…</span>
+<span class="criterion-text">WHEN the adapter reads a `requirements.md` file, THE SYSTEM SHALL extract criterion ids fr…</span><details class="more"><summary>Read all</summary><p>WHEN the adapter reads a `requirements.md` file, THE SYSTEM SHALL extract criterion ids from lines matching the pattern `\d+\.\d+ (WHEN|IF|THE) …` and assign id `&lt;line_number_prefix&gt;` (e.g. `1.1`, `2.3`).</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#1.2</span>
-<span class="criterion-text">WHEN the adapter reads a `requirements.md` file that uses the heading format `### Requirem…</span>
+<span class="criterion-text">WHEN the adapter reads a `requirements.md` file that uses the heading format `### Requirem…</span><details class="more"><summary>Read all</summary><p>WHEN the adapter reads a `requirements.md` file that uses the heading format `### Requirement N` followed by a numbered list `1. WHEN/IF/THE …`, THE SYSTEM SHALL assign ids `N.1`, `N.2`, … in list order.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#1.3</span>
-<span class="criterion-text">WHEN both formats appear in the same file, THE SYSTEM SHALL apply each format to the lines…</span>
+<span class="criterion-text">WHEN both formats appear in the same file, THE SYSTEM SHALL apply each format to the lines…</span><details class="more"><summary>Read all</summary><p>WHEN both formats appear in the same file, THE SYSTEM SHALL apply each format to the lines where it matches, without double-counting.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#1.4</span>
-<span class="criterion-text">WHEN a criterion is extracted, THE SYSTEM SHALL name the resulting Contract `&lt;feature&gt;#&lt;id…</span>
+<span class="criterion-text">WHEN a criterion is extracted, THE SYSTEM SHALL name the resulting Contract `&lt;feature&gt;#&lt;id…</span><details class="more"><summary>Read all</summary><p>WHEN a criterion is extracted, THE SYSTEM SHALL name the resulting Contract `&lt;feature&gt;#&lt;id&gt;`, where `&lt;feature&gt;` is the name of the directory containing the `requirements.md` file.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#1.5</span>
-<span class="criterion-text">WHEN the `.kiro/specs/` directory contains no `requirements.md` files, THE SYSTEM SHALL re…</span>
+<span class="criterion-text">WHEN the `.kiro/specs/` directory contains no `requirements.md` files, THE SYSTEM SHALL re…</span><details class="more"><summary>Read all</summary><p>WHEN the `.kiro/specs/` directory contains no `requirements.md` files, THE SYSTEM SHALL return an empty contract list and produce no error.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#2.1</span>
-<span class="criterion-text">WHEN the target folder is inside a git repository, THE SYSTEM SHALL obtain `changed_at` fo…</span>
+<span class="criterion-text">WHEN the target folder is inside a git repository, THE SYSTEM SHALL obtain `changed_at` fo…</span><details class="more"><summary>Read all</summary><p>WHEN the target folder is inside a git repository, THE SYSTEM SHALL obtain `changed_at` for each criterion line by running `git blame --line-porcelain` on the file and reading the `committer-time` field of the responsible commit.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#2.2</span>
-<span class="criterion-text">WHEN the target folder is not inside a git repository (or `git blame` fails), THE SYSTEM S…</span>
+<span class="criterion-text">WHEN the target folder is not inside a git repository (or `git blame` fails), THE SYSTEM S…</span><details class="more"><summary>Read all</summary><p>WHEN the target folder is not inside a git repository (or `git blame` fails), THE SYSTEM SHALL fall back to the file's `mtime` for every criterion in that file.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#2.3</span>
-<span class="criterion-text">WHEN a line has never been committed (new file not yet staged), THE SYSTEM SHALL treat the…</span>
+<span class="criterion-text">WHEN a line has never been committed (new file not yet staged), THE SYSTEM SHALL treat the…</span><details class="more"><summary>Read all</summary><p>WHEN a line has never been committed (new file not yet staged), THE SYSTEM SHALL treat the file's `mtime` as `changed_at` for that line.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#3.2</span>
-<span class="criterion-text">WHEN a test file contains the literal string `&lt;feature&gt;#x.y` (with word-boundary enforceme…</span>
+<span class="criterion-text">WHEN a test file contains the literal string `&lt;feature&gt;#x.y` (with word-boundary enforceme…</span><details class="more"><summary>Read all</summary><p>WHEN a test file contains the literal string `&lt;feature&gt;#x.y` (with word-boundary enforcement unless `--loose`), THE SYSTEM SHALL treat the test as citing `&lt;feature&gt;#x.y`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#3.4</span>
-<span class="criterion-text">THE SYSTEM SHALL implement the PBT-tag citation matching as a pure function in `applicatio…</span>
+<span class="criterion-text">THE SYSTEM SHALL implement the PBT-tag citation matching as a pure function in `applicatio…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL implement the PBT-tag citation matching as a pure function in `application/` with no file-system or subprocess imports.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#4.2</span>
-<span class="criterion-text">WHEN the user supplies `--tests DIR [DIR ...]`, THE SYSTEM SHALL use those directories ins…</span>
+<span class="criterion-text">WHEN the user supplies `--tests DIR [DIR ...]`, THE SYSTEM SHALL use those directories ins…</span><details class="more"><summary>Read all</summary><p>WHEN the user supplies `--tests DIR [DIR ...]`, THE SYSTEM SHALL use those directories instead of the defaults.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#4.3</span>
-<span class="criterion-text">WHEN the first output line is written, THE SYSTEM SHALL format it as: `G of N acceptance c…</span>
+<span class="criterion-text">WHEN the first output line is written, THE SYSTEM SHALL format it as: `G of N acceptance c…</span><details class="more"><summary>Read all</summary><p>WHEN the first output line is written, THE SYSTEM SHALL format it as: `G of N acceptance criteria are ghosts (P%)`.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#4.4</span>
-<span class="criterion-text">WHEN `--list` is supplied, THE SYSTEM SHALL print the ghost contract names and expired con…</span>
+<span class="criterion-text">WHEN `--list` is supplied, THE SYSTEM SHALL print the ghost contract names and expired con…</span><details class="more"><summary>Read all</summary><p>WHEN `--list` is supplied, THE SYSTEM SHALL print the ghost contract names and expired contract names after the summary line.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#4.5</span>
-<span class="criterion-text">WHEN a specified test directory does not exist, THE SYSTEM SHALL print an error to stderr …</span>
+<span class="criterion-text">WHEN a specified test directory does not exist, THE SYSTEM SHALL print an error to stderr …</span><details class="more"><summary>Read all</summary><p>WHEN a specified test directory does not exist, THE SYSTEM SHALL print an error to stderr and exit with code 2.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#4.6</span>
-<span class="criterion-text">WHEN `--loose` is supplied, THE SYSTEM SHALL use substring matching instead of word-bounda…</span>
+<span class="criterion-text">WHEN `--loose` is supplied, THE SYSTEM SHALL use substring matching instead of word-bounda…</span><details class="more"><summary>Read all</summary><p>WHEN `--loose` is supplied, THE SYSTEM SHALL use substring matching instead of word-boundary matching for explicit `&lt;feature&gt;#&lt;id&gt;` citations.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#5.4</span>
-<span class="criterion-text">THE SYSTEM SHALL tag every property-based test for this feature with `# Feature: kiro-spec…</span>
+<span class="criterion-text">THE SYSTEM SHALL tag every property-based test for this feature with `# Feature: kiro-spec…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL tag every property-based test for this feature with `# Feature: kiro-spec-audit, Property N` and `# Validates: Requirements x.y` so the kiro-spec-audit tool can audit itself.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#6.1</span>
-<span class="criterion-text">THE SYSTEM SHALL keep all citation-matching logic in `application/` or `domain/`; the adap…</span>
+<span class="criterion-text">THE SYSTEM SHALL keep all citation-matching logic in `application/` or `domain/`; the adap…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL keep all citation-matching logic in `application/` or `domain/`; the adapter in `adapters/kiro_specs.py` may import `pathlib`, `os`, and `subprocess` but MUST NOT import domain logic that itself uses those modules.</p></details>
 </li>
 <li class="tombstone">
 <span class="criterion-id">kiro-spec-audit#6.2</span>
-<span class="criterion-text">THE SYSTEM SHALL NOT add any `subprocess`, `pathlib`, `os`, or network import to `domain/`…</span>
+<span class="criterion-text">THE SYSTEM SHALL NOT add any `subprocess`, `pathlib`, `os`, or network import to `domain/`…</span><details class="more"><summary>Read all</summary><p>THE SYSTEM SHALL NOT add any `subprocess`, `pathlib`, `os`, or network import to `domain/`.</p></details>
 </li>
 </ul>
 </details>
@@ -603,18 +666,20 @@ a {
 <section class="drift-curve" id="drift-curve">
 <h2>Drift Curve</h2>
 
-<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drift over the last 10 commits. Newest commit: 94 ghosts, 0 expired.">
     <rect width="800" height="400" fill="#1a1d26"/>
-    <line x1="50" y1="350" x2="750" y2="350" stroke="#2e3245" stroke-width="2"/>
-    <line x1="50" y1="50" x2="50" y2="350" stroke="#2e3245" stroke-width="2"/>
-    <polyline points="50.0,53.125 127.77777777777777,53.125 205.55555555555554,50.0 283.3333333333333,50.0 361.1111111111111,53.125 438.8888888888889,53.125 516.6666666666666,53.125 594.4444444444445,53.125 672.2222222222222,53.125 750.0,56.25" fill="none" stroke="#9e6b4a" stroke-width="2"/>
-    <polyline points="50.0,328.125 127.77777777777777,328.125 205.55555555555554,328.125 283.3333333333333,328.125 361.1111111111111,325.0 438.8888888888889,325.0 516.6666666666666,325.0 594.4444444444445,325.0 672.2222222222222,325.0 750.0,321.875" fill="none" stroke="#5a8a6e" stroke-width="2"/>
+    <line x1="50" y1="350" x2="750" y2="350" stroke="#6b7088" stroke-width="2"/>
+    <line x1="50" y1="50" x2="50" y2="350" stroke="#6b7088" stroke-width="2"/>
+    <polyline points="50.0,50.0 127.77777777777777,53.125 205.55555555555554,53.125 283.3333333333333,53.125 361.1111111111111,53.125 438.8888888888889,53.125 516.6666666666666,56.25 594.4444444444445,56.25 672.2222222222222,56.25 750.0,56.25" fill="none" stroke="#9e6b4a" stroke-width="3"/>
+    <polyline points="50.0,350.0 127.77777777777777,350.0 205.55555555555554,350.0 283.3333333333333,350.0 361.1111111111111,350.0 438.8888888888889,350.0 516.6666666666666,350.0 594.4444444444445,350.0 672.2222222222222,350.0 750.0,350.0" fill="none" stroke="#e0b04a" stroke-width="3" stroke-dasharray="10 6"/>
+    <text x="744.0" y="46.25" fill="#e8ecf4" text-anchor="end" font-size="18" font-weight="bold">94 ghosts</text>
+    <text x="744.0" y="340.0" fill="#e8ecf4" text-anchor="end" font-size="18" font-weight="bold">0 expired</text>
     <text x="400" y="380" fill="#c8cdd8" text-anchor="middle" font-size="14">Commits</text>
     <text x="20" y="200" fill="#c8cdd8" text-anchor="middle" font-size="14" transform="rotate(-90 20 200)">Count</text>
-    <circle cx="600" cy="30" r="5" fill="#9e6b4a"/>
-    <text x="610" y="35" fill="#c8cdd8" font-size="12">Ghosts</text>
-    <circle cx="680" cy="30" r="5" fill="#5a8a6e"/>
-    <text x="690" y="35" fill="#c8cdd8" font-size="12">Expired</text>
+    <line x1="520" y1="28" x2="550" y2="28" stroke="#9e6b4a" stroke-width="3"/>
+    <text x="558" y="34" fill="#c8cdd8" font-size="18">Ghosts</text>
+    <line x1="640" y1="28" x2="670" y2="28" stroke="#e0b04a" stroke-width="3" stroke-dasharray="10 6"/>
+    <text x="678" y="34" fill="#c8cdd8" font-size="18">Expired</text>
 </svg>
 
 </section>
@@ -636,6 +701,7 @@ a {
 </section>
 
 </main>
+<footer id="run"><p>Run it on your repo — source: <a href="https://github.com/Ryugi62/contract-revenant">github.com/Ryugi62/contract-revenant</a></p><code>python3 -m revenant haunt . --out report.html</code></footer>
 <a class="to-top" href="#top" aria-label="Back to top">↑ Top</a>
 </body>
 </html>
