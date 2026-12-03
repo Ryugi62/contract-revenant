@@ -94,7 +94,7 @@ h1.headline{font-size:32px;line-height:1.3;margin:0 0 8px;font-weight:700}
 .tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
 .tile b{display:block;font-size:28px;line-height:1.2}.tile span{font-weight:600}
 .tile p{margin:6px 0 0;color:var(--sub);font-size:13px;line-height:1.45}
-.tile.warn b{color:var(--accent-text)}
+.tile.warn.red b{color:var(--accent-text)}.tile.warn.blue b{color:#1b64da}
 section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:16px}
 h2{font-size:20px;margin:0 0 12px}table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:600}
@@ -106,13 +106,30 @@ circle.ghost{fill:var(--accent)}circle.expired{fill:var(--blue)}
 .legend span{margin-right:16px;color:var(--sub)}.legend i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;vertical-align:-1px}
 .note{color:var(--sub);font-size:13px;margin:8px 0 0}
 .note.lead{margin:-20px 0 32px}
+.statebar{margin:0 0 32px}.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}
+.seg.trusted,i.trusted{background:#03b26c}.seg.expired,i.expired{background:var(--blue)}.seg.ghost,i.ghost{background:var(--accent)}
+.keys{margin:8px 0 0;color:var(--sub);font-size:14px}.keys .key{margin-right:20px;white-space:nowrap}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px}
 footer{color:var(--sub);font-size:13px;margin-top:32px}
 """
 
 
-def _tile(label: str, value: str, warn: bool = False) -> str:
+def state_bar(rep: AuditReport) -> str:
+    """Trusted / Expired / Ghost in one bar (Req 1.4). Empty string when there are no contracts."""
+    if not rep.total:
+        return ""
+    trusted = rep.verified_count - rep.expired_count
+    parts = [("trusted", "Trusted", trusted), ("expired", "Expired", rep.expired_count), ("ghost", "Ghost", rep.ghost_count)]
+    segs = "".join('<span class="seg %s" style="width:%.1f%%"></span>' % (k, 100.0 * n / rep.total) for k, _, n in parts)
+    labels = "".join('<span class="key"><i class="%s"></i>%s %d (%.1f%%)</span>' % (k, lbl, n, 100.0 * n / rep.total)
+                     for k, lbl, n in parts)
+    return ('<div class="statebar" role="img" aria-label="Trusted, expired and ghost contracts">'
+            '<div class="bar">%s</div><p class="keys">%s</p></div>' % (segs, labels))
+
+
+def _tile(label: str, value: str, warn: bool = False, tone: str = "red") -> str:
     return '<div class="tile%s"><span>%s</span><b>%s</b><p>%s</p></div>' % (
-        " warn" if warn else "", escape(label), escape(value), escape(DEFINITIONS[label]))
+        (" warn " + tone) if warn else "", escape(label), escape(value), escape(DEFINITIONS[label]))
 
 
 def render_html(rep: AuditReport, title: str, drift_rows: Optional[Sequence[CommitResult]] = None,
@@ -128,7 +145,7 @@ def render_html(rep: AuditReport, title: str, drift_rows: Optional[Sequence[Comm
         _tile("Contracts", str(rep.total)),
         _tile("Ghost citations", str(rep.ghost_count), warn=rep.ghost_count > 0),
         _tile("Verified", str(rep.verified_count)),
-        _tile("Expired", str(rep.expired_count), warn=rep.expired_count > 0),
+        _tile("Expired", str(rep.expired_count), warn=rep.expired_count > 0, tone="blue"),
         _tile("Median expiry gap (days)", "-" if med is None else "%.1f" % med),
     ])
     pairs = sorted(zip(rep.expired_names, rep.expired_gaps_days), key=lambda p: (-p[1], p[0]))
@@ -156,8 +173,8 @@ def render_html(rep: AuditReport, title: str, drift_rows: Optional[Sequence[Comm
         '<p class="note lead">This is a saved report. Run it on your own repo: '
         '<code>python3 -m revenant report SPECS TESTS --out report.html</code></p>'
 
-        '<div class="tiles">%s</div>%s'
+        '%s<div class="tiles">%s</div>%s'
         "<section><h2>Expired contracts</h2>%s</section>"
         "<section><h2>Ghost contracts</h2>%s</section>"
         "<footer>%s · %s</footer></main></body></html>"
-    ) % (escape(title), CSS, head, escape(sub), tiles, drift, expired, ghost_html, escape(title), foot)
+    ) % (escape(title), CSS, head, escape(sub), state_bar(rep), tiles, drift, expired, ghost_html, escape(title), foot)

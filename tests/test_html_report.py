@@ -180,3 +180,18 @@ def test_saved_report_says_how_to_rerun():  # html-report#5.1 (static page state
     note = page[head_end:page.index('<div class="tiles">')]
     assert "This is a saved report." in note
     assert "python3 -m revenant report" in note
+
+
+def test_state_bar_three_states_proportional():  # html-report#1.4
+    page = hr.render_html(_rep(), title="t")  # 5 total: ghost 2, expired 2, trusted 1
+    bar = page[page.index('<div class="statebar"'):page.index('<div class="tiles">')]
+    assert 'class="seg trusted" style="width:20.0%"' in bar
+    assert 'class="seg expired" style="width:40.0%"' in bar
+    assert 'class="seg ghost" style="width:40.0%"' in bar
+    for label in ["Trusted 1 (20.0%)", "Expired 2 (40.0%)", "Ghost 2 (40.0%)"]:
+        assert label in bar
+    assert page.index('<div class="statebar"') < page.index('<div class="tiles">')
+
+
+def test_state_bar_absent_when_zero():  # html-report#1.3
+    assert 'class="statebar"' not in hr.render_html(AuditReport(total=0), title="t")
