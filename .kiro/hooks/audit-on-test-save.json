@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "audit-on-test-save",
+      "trigger": "PostFileSave",
+      "description": "tests/ 아래 test_*.py 파일을 저장하면 pytest와 revenant 감사를 실행하고 통과 수·유령 인용·만료 건수를 한국어 한 줄로 보고한다",
+      "matcher": "tests/test_[^/]+\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cd /Users/ryugi62/dev/contract-revenant && PYTEST_OUT=$(python3 -m pytest -q 2>&1); PYTEST_LINE=$(echo \"$PYTEST_OUT\" | grep -E '^[0-9]+ passed' | head -1); REVENANT_OUT=$(python3 -m revenant .kiro/specs tests --git . 2>&1); GHOST=$(echo \"$REVENANT_OUT\" | grep -oE '[0-9]+ ghost' | grep -oE '[0-9]+' || echo 0); EXPIRED=$(echo \"$REVENANT_OUT\" | grep -oE '[0-9]+ expired' | grep -oE '[0-9]+' || echo 0); echo \"$(date \"+%F %T\") audit-on-test-save fired\" >> .kiro/hook-runs.log; echo \"✅ pytest: ${PYTEST_LINE:-결과 없음} | 유령 인용: ${GHOST:-0}건, 만료: ${EXPIRED:-0}건\"",
+        "timeout": 120
+      }
+    }
+  ]
+}

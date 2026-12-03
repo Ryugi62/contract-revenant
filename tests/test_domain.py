@@ -54,3 +54,4 @@ def test_median_gap():
     cs = [Contract("SPEC-a", 2 * DAY), Contract("SPEC-b", 6 * DAY)]
     r = audit(cs, [TestFile("t", "SPEC-a SPEC-b", 0)])
     assert r.expired_gap_median_days == 4.0
+# 훅 실구동 확인 2026-12-03
