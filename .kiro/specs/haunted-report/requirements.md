@@ -58,7 +58,7 @@ The report renderer is a pure function in `application/`; file I/O lives exclusi
 
 1. THE HauntRenderer SHALL render the HeroLine as the first visible element of the report body, before all other sections.
 2. THE HauntRenderer SHALL render the HeroLine text as "G of N acceptance criteria are ghosts (P%)" where G is the ghost count, N is the total criterion count, and P is `G / N * 100` rounded to one decimal place.
-3. THE HauntRenderer SHALL render, immediately after the HeroLine, the total test-file count in the form "T tests found".
+3. THE HauntRenderer SHALL render, immediately after the HeroLine, the number of test files scanned in the form "T test files scanned" (the old wording "T tests found" read as a test-case count and understated the gap).
 4. WHEN the total criterion count N is zero, THE HauntRenderer SHALL render the HeroLine as "0 of 0 acceptance criteria are ghosts (0.0%)" without dividing by zero.
 
 ### Requirement 4: Graveyard section

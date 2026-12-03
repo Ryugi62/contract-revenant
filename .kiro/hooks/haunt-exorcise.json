@@ -2,13 +2,14 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "Exorcise Ghost Criteria",
-      "trigger": "Manual",
-      "matcher": "",
+      "name": "Ghost guard: exorcise after each spec task",
+      "trigger": "PostTaskExec",
       "action": {
         "type": "agent",
-        "prompt": "Run `python3 -m revenant kiro . --list` and note the ghost count. Pick at most 8 ghost criteria from ONE feature (prefer kiro-spec-audit, then haunted-report) so the diff stays reviewable. For each picked criterion, either:\n1. write a focused test that genuinely checks that criterion, or\n2. add `Feature: <feature>` and `Validates: Requirements <id>` tags to an existing test that already checks it.\nNever tag a test that does not actually verify the criterion; if a criterion cannot be checked by a test, leave it a ghost and say why. Run `python3 -m pytest -q`, then rerun `python3 -m revenant kiro .` and report the before/after ghost counts."
-      }
+        "prompt": "A spec task just finished. Read the `_Requirements: x.y_` line of that task in its tasks.md. Run `python3 -m revenant kiro . --list`. For every criterion the task names that is still a ghost, either add `Feature: <feature>` and `Validates: Requirements x.y` tags to the test that genuinely checks it, or write a focused test that does. Never tag a test that does not verify the criterion; if a criterion cannot be tested, leave it a ghost and say why. Run `python3 -m pytest -q`, rerun `python3 -m revenant kiro .`, and report the ghost count before and after."
+      },
+      "description": "After a spec task finishes, make sure every acceptance criterion it implements is validated by a tagged test.",
+      "enabled": true
     }
   ]
 }
