@@ -121,3 +121,16 @@ def test_primary_action_sits_under_the_ghost_line():
     assert 'href="https://github.com/Ryugi62/contract-revenant"' in after_line
     assert 'href="#run"' in after_line
     assert 'id="run"' in html[html.index("<footer"):]
+
+
+# Feature: haunted-report
+# Validates: Requirements 2.5
+def test_hover_states_keep_aa_contrast():
+    html = render_haunt_report(_data())
+    for sel in (r"\.to-top:hover", r"\.cta:hover"):
+        rule = re.search(sel + r"[^{]*\{([^}]*)\}", html).group(1)
+        bg = re.search(r"background-color:\s*(#[0-9a-fA-F]{6})", rule).group(1)
+        fg = re.search(r"(?<!-)color:\s*(#[0-9a-fA-F]{6})", rule)
+        fg = fg.group(1) if fg else "#ffffff"
+        hi, lo = sorted((_lum(fg), _lum(bg)), reverse=True)
+        assert (hi + 0.05) / (lo + 0.05) >= 4.5, (sel, fg, bg)

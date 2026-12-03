@@ -272,8 +272,8 @@ footer code {
 }
 
 .to-top:hover, .to-top:focus-visible {
-    background-color: var(--color-accent);
-    color: var(--color-heading);
+    background-color: #6a4aab;
+    color: #ffffff;
 }
 
 @media (max-width: 480px) {
