@@ -4,9 +4,12 @@ from pathlib import Path
 
 from .adapters.fs_source import load_from_dirs
 from .adapters.git_source import list_commits, load_snapshot, GitError
+from .adapters.kiro_specs import load_kiro_contracts
 from .application.drift import CommitResult, render_bar, render_csv
+from .application.kiro_citation import expand_pbt_tags
 from .application.report import render
 from .domain.audit import audit
+from .domain.model import TestFile
 
 
 def main(argv=None) -> int:
@@ -84,5 +87,95 @@ def drift_curve_main(argv=None) -> int:
         Path(a.out).write_text(csv_text, encoding="utf-8")
     else:
         print(csv_text)
+
+    return 0
+
+
+def kiro_main(argv=None) -> int:
+    """kiro sub-command: audit .kiro/specs/*/requirements.md acceptance criteria coverage."""
+    ap = argparse.ArgumentParser(
+        prog="revenant kiro",
+        description="Audit .kiro/specs acceptance criteria for ghost and expired coverage",
+    )
+    ap.add_argument("repo", help="Repository root path")
+    ap.add_argument("--tests", nargs="+", metavar="DIR", help="Test directories (default: auto-discover)")
+    ap.add_argument("--loose", action="store_true", help="Use substring matching instead of word boundaries")
+    ap.add_argument("--list", action="store_true", help="Print ghost/expired contract names")
+    a = ap.parse_args(argv)
+
+    repo = Path(a.repo).resolve()
+    if not repo.is_dir():
+        print(f"Repository path not found: {repo}", file=sys.stderr)
+        return 2
+
+    specs_dir = repo / ".kiro" / "specs"
+    if not specs_dir.is_dir():
+        print(f".kiro/specs directory not found: {specs_dir}", file=sys.stderr)
+        return 2
+
+    # Determine test roots
+    if a.tests:
+        test_roots = [Path(d) for d in a.tests]
+        for tr in test_roots:
+            if not tr.is_dir():
+                print(f"Test directory not found: {tr}", file=sys.stderr)
+                return 2
+    else:
+        # Default test roots: tests/, test/, __tests__/ under repo
+        test_roots = []
+        for name in ["tests", "test", "__tests__"]:
+            candidate = repo / name
+            if candidate.is_dir():
+                test_roots.append(candidate)
+        # Also add *test* files under repo/src/ with .py .ts .tsx .js extensions
+        src_dir = repo / "src"
+        if src_dir.is_dir():
+            test_roots.append(src_dir)
+
+    # Load contracts from .kiro/specs/*/requirements.md
+    contracts = load_kiro_contracts(specs_dir, repo=repo)
+
+    # Extract feature names for PBT tag expansion
+    features = set()
+    for c in contracts:
+        if "#" in c.name:
+            features.add(c.name.split("#")[0])
+
+    # Load test files
+    tests: list[TestFile] = []
+    for root in test_roots:
+        for pattern in ["*.py", "*.ts", "*.tsx", "*.js"]:
+            for p in root.rglob(pattern):
+                # For src/ root, only include files with 'test' in the name
+                if root.name == "src" and "test" not in p.name.lower():
+                    continue
+                if ".venv" in p.parts or "node_modules" in p.parts:
+                    continue
+                try:
+                    text = p.read_text(encoding="utf-8", errors="ignore")
+                    mtime = p.stat().st_mtime
+                    tests.append(TestFile(name=str(p), text=text, changed_at=mtime))
+                except Exception:
+                    pass
+
+    # Expand PBT tags
+    tests = [expand_pbt_tags(list(features), t) for t in tests]
+
+    # Audit
+    rep = audit(contracts, tests, loose=a.loose)
+
+    # Format output: first line must be "G of N acceptance criteria are ghosts (P%)"
+    total = rep.total
+    ghosts = rep.ghost_count
+    pct = (100.0 * ghosts / total) if total else 0.0
+    print(f"{ghosts} of {total} acceptance criteria are ghosts ({pct:.1f}%)")
+
+    if a.list:
+        print("\n[Ghost citations]")
+        for name in rep.ghost_names:
+            print(name)
+        print("\n[Expired]")
+        for name in rep.expired_names:
+            print(name)
 
     return 0
