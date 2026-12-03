@@ -6,9 +6,10 @@ Finds the acceptance criteria your green tests no longer prove.
 - **Expired** — a criterion edited *after* the last test that cites it changed.
 - **Drift curve** — the same audit replayed over git history.
 
-On this repo, built spec-first with Kiro: **186 tests pass, and 95 of 121 acceptance criteria are ghosts (78.5%)**. In the four specs other than `html-report` it is 94 of 105 (89.5%). (The demo video was recorded one commit earlier: 185 tests, 96 of 121 — one ghost has been exorcised since.)
+On this repo, built spec-first with Kiro: **194 tests pass, and 95 of 121 acceptance criteria are ghosts (78.5%)**. In the four specs other than `html-report` it is 94 of 105 (89.5%). (The demo video was recorded one commit earlier: 185 tests, 96 of 121 — one ghost has been exorcised since.)
 
 Live report on a real 12-week codebase (redacted): https://ryugi62.github.io/contract-revenant/
+Haunted report of this repo's own `.kiro/specs`: https://ryugi62.github.io/contract-revenant/haunted/
 
 ![Live report: 60 of 219 contracts (27.4%) can no longer be trusted — 44 ghosts, 16 expired](docs/evidence/live-report.png)
 
@@ -19,7 +20,7 @@ python3 -m revenant kiro .                         # 95 of 121 acceptance criter
 python3 -m revenant kiro . --list                  # name every ghost / expired criterion
 python3 -m revenant kiro . --max-ghost-pct 50      # CI gate: exit 1 above 50%
 python3 -m revenant haunt . --out report.html      # self-contained HTML report
-python3 -m pytest -q                               # 186 passed
+python3 -m pytest -q                               # 194 passed
 ```
 
 No network access and no AI in the measuring loop: it reads local files and `git log` only.
