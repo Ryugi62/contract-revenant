@@ -6,23 +6,25 @@ Finds the acceptance criteria your green tests no longer prove.
 - **Expired** — a criterion edited *after* the last test that cites it changed.
 - **Drift curve** — the same audit replayed over git history.
 
-On this repo, built spec-first with Kiro: **158 tests pass, and 95 of 105 acceptance criteria are ghosts (90.5%)** (commit e112b9c).
+On this repo, built spec-first with Kiro: **185 tests pass, and 96 of 121 acceptance criteria are ghosts (79.3%)**. In the four specs other than `html-report` it is 95 of 105 (90.5%).
+
+Live report on a real 12-week codebase (redacted): https://ryugi62.github.io/contract-revenant/
 
 ## Run it (Python 3.9+, no dependencies outside the test suite)
 
 ```
-python3 -m revenant kiro .                         # 95 of 105 acceptance criteria are ghosts (90.5%)
+python3 -m revenant kiro .                         # 96 of 121 acceptance criteria are ghosts (79.3%)
 python3 -m revenant kiro . --list                  # name every ghost / expired criterion
 python3 -m revenant kiro . --max-ghost-pct 50      # CI gate: exit 1 above 50%
 python3 -m revenant haunt . --out report.html      # self-contained HTML report
-python3 -m pytest -q                               # 158 passed
+python3 -m pytest -q                               # 185 passed
 ```
 
 No network access and no AI in the measuring loop: it reads local files and `git log` only.
 
 ## Kiro
 
-Everything Kiro produced lives in [`/.kiro`](.kiro): 4 specs (`contract-audit`, `drift-curve`, `kiro-spec-audit`, `haunted-report`), 3 agent hooks (`audit-on-test-save`, `Haunt Save Hook`, `Ghost guard` on PostTaskExec) and 5 steering docs. The `contract-audit` skeleton and the `html-report` spec were written with another AI assistant (Claude Code); the `drift-curve`, `kiro-spec-audit` and `haunted-report` implementations were written by Kiro's agent.
+Everything Kiro produced lives in [`/.kiro`](.kiro): 5 specs (`contract-audit`, `drift-curve`, `kiro-spec-audit`, `haunted-report`, `html-report`), 3 agent hooks (`audit-on-test-save`, `Haunt Save Hook`, `Ghost guard` on PostTaskExec) and 5 steering docs. The `contract-audit` skeleton and the `html-report` spec were written with another AI assistant (Claude Code); the `drift-curve`, `kiro-spec-audit` and `haunted-report` implementations were written by Kiro's agent.
 
 ## Scope
 
