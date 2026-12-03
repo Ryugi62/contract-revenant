@@ -10,6 +10,8 @@ On this repo, built spec-first with Kiro: **186 tests pass, and 95 of 121 accept
 
 Live report on a real 12-week codebase (redacted): https://ryugi62.github.io/contract-revenant/
 
+![Live report: 60 of 219 contracts (27.4%) can no longer be trusted — 44 ghosts, 16 expired](docs/evidence/live-report.png)
+
 ## Run it (Python 3.9+, no dependencies outside the test suite)
 
 ```
