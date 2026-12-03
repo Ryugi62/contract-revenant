@@ -28,13 +28,14 @@ def test_headline_counts_ghost_plus_expired():  # html-report#1.1
 def test_headline_is_first_text_in_body():  # html-report#1.1
     page = hr.render_html(_rep(), title="t")
     body = page.split("<body>", 1)[1]
-    first_el = re.match(r"\s*<main>\s*(<h1[^>]*>.*?</h1>)", body, re.S).group(1)
+    # only the one-line tool name (UX review r1 #2) may precede the headline
+    first_el = re.match(r"\s*<main>\s*(?:<p class=\"tool\">.*?</p>)?\s*(<h1[^>]*>.*?</h1>)", body, re.S).group(1)
     assert re.sub(r"<[^>]+>", "", first_el) == hr.headline(_rep())
 
 
 def test_five_figures_present():  # html-report#1.2
     page = hr.render_html(_rep(), title="t")
-    for label in ["Contracts", "Ghost citations", "Verified", "Expired", "Median expiry gap (days)"]:
+    for label in ["Contracts", "Ghost contracts", "Trusted", "Expired", "Median expiry gap (days)"]:
         assert label in page
     assert "6.8" in page  # median of 1.5 and 12.0 = 6.75 → 6.8
 
@@ -172,26 +173,55 @@ def test_drift_section_states_its_time_basis():  # html-report#4.1
                               "aaa,2026-11-01T00:00:00+09:00,3,1\nbbb,2026-12-01T00:00:00+09:00,5,2\n")
     page = hr.render_html(_rep(), title="t", drift_rows=rows)
     assert "Each point is an audit of the repository at one past commit (2 commits)" in page
+    assert "last point, now, is the current working tree" in page
 
 
-def test_saved_report_says_how_to_rerun():  # html-report#5.1 (static page states it is saved + one-line rerun)
+def test_saved_report_says_how_to_rerun():  # html-report#5.1 (saved page + one-line rerun in closing block)
     page = hr.render_html(_rep(), title="t")
-    head_end = page.index("</h1>")
-    note = page[head_end:page.index('<div class="tiles">')]
-    assert "This is a saved report." in note
-    assert "python3 -m revenant report" in note
+    top = page[:page.index('<div class="tiles">')]
+    assert "This is a saved report." in top
+    foot = page[page.index("<footer"):]
+    assert "python3 -m revenant report" in foot
 
 
-def test_state_bar_three_states_proportional():  # html-report#1.4
-    page = hr.render_html(_rep(), title="t")  # 5 total: ghost 2, expired 2, trusted 1
-    bar = page[page.index('<div class="statebar"'):page.index('<div class="tiles">')]
-    assert 'class="seg trusted" style="width:20.0%"' in bar
-    assert 'class="seg expired" style="width:40.0%"' in bar
-    assert 'class="seg ghost" style="width:40.0%"' in bar
-    for label in ["Trusted 1 (20.0%)", "Expired 2 (40.0%)", "Ghost 2 (40.0%)"]:
-        assert label in bar
-    assert page.index('<div class="statebar"') < page.index('<div class="tiles">')
+def test_tool_name_and_what_it_measures_above_headline():  # html-report#1.1 (UX review r1 #2)
+    page = hr.render_html(_rep(), title="t")
+    pre = page[page.index("<main>"):page.index("<h1")]
+    assert "Contract Revenant" in pre
+    assert "spec" in pre.lower() and "test" in pre.lower()
 
 
-def test_state_bar_absent_when_zero():  # html-report#1.3
-    assert 'class="statebar"' not in hr.render_html(AuditReport(total=0), title="t")
+def test_no_negative_margins():  # UX review r1 blocker
+    assert not re.search(r"margin:[^;}]*-\d", hr.render_html(_rep(), title="t"))
+
+
+def test_trusted_tile_not_verified_label():  # UX review r1: Verified 175 included expired
+    page = hr.render_html(_rep(), title="t")
+    assert "Trusted</span><b>1</b>" in page
+    assert ">Verified<" not in page
+
+
+def test_ghost_naming_consistent():  # UX review r1: Ghost citations vs Ghost contracts
+    page = hr.render_html(_rep(), title="t")
+    assert "Ghost citations" not in page
+    assert "Ghost contracts" in page
+
+
+def test_expired_colour_is_not_blue():  # UX review r1: blue reads as positive in Toss grammar
+    page = hr.render_html(_rep(), title="t")
+    assert "#3182f6" not in page and "#1b64da" not in page
+
+
+def test_ghost_list_collapsed():  # principle 7: evidence folded
+    page = hr.render_html(_rep(), title="t")
+    sec = page[page.index("Ghost contracts (2)") - 200:]
+    assert "<details" in sec and "<summary" in sec
+
+
+def test_drift_curve_gets_current_point():  # html-report#4.3 (UX review r1 #1)
+    rows = hr.parse_drift_csv("commit_hash,commit_date,ghost_count,expired_count\n"
+                              "aaa,2026-11-01T00:00:00+09:00,3,1\nbbb,2026-11-15T00:00:00+09:00,4,1\n")
+    svg = hr.drift_svg(rows, now=(2, 2))
+    assert svg.count("<circle") == 6
+    assert ">now<" in svg
+    assert ">2<" in svg  # end value written on the line

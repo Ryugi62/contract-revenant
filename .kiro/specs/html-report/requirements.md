@@ -11,8 +11,8 @@ Untrusted = ghost + expired.
 ## Requirements
 
 ### Requirement 1 — First screen
-1. WHEN the report is rendered, THE SYSTEM SHALL put a single headline sentence first in the page body that states the untrusted count, the total count and the untrusted percentage (one decimal), e.g. `58 of 207 contracts (28.0%) can no longer be trusted`.
-2. WHEN the report is rendered, THE SYSTEM SHALL show five figures — Contracts, Ghost citations, Verified, Expired, Median expiry gap (days) — each with the same definition sentence as SPEC.md.
+1. WHEN the report is rendered, THE SYSTEM SHALL put a single headline sentence first in the page body (preceded only by a one-line tool name saying what is measured) that states the untrusted count, the total count and the untrusted percentage (one decimal), e.g. `58 of 207 contracts (28.0%) can no longer be trusted`.
+2. WHEN the report is rendered, THE SYSTEM SHALL show five figures — Contracts, Ghost contracts, Trusted, Expired, Median expiry gap (days) — each with the same definition sentence as SPEC.md.
 4. WHEN the report is rendered and the total is above 0, THE SYSTEM SHALL show, directly under the headline, one horizontal bar split into three states — Trusted (verified and not expired), Expired, Ghost — each with its own colour, count and percentage label, segment widths proportional to the counts.
 3. WHEN the total is 0, THE SYSTEM SHALL render `0 of 0 contracts (0.0%)` and a note that no contracts were found, without error.
 
@@ -29,6 +29,7 @@ Untrusted = ghost + expired.
 ### Requirement 4 — Drift curve
 1. WHEN a drift-curve CSV (header `commit_hash,commit_date,ghost_count,expired_count`) is supplied, THE SYSTEM SHALL draw an inline SVG chart with one point per row in file order and label the first and last commit dates.
 2. WHEN no CSV is supplied or it has no data rows, THE SYSTEM SHALL omit the chart section.
+3. WHEN the chart is drawn, THE SYSTEM SHALL append the current audit as a final point labelled `now` and write the last value of each line next to its end, so the chart and the figures above agree.
 
 ### Requirement 5 — CLI
 1. WHEN the user runs `revenant report SPECS TESTS --out FILE [--git REPO] [--loose] [--spec-depth N] [--drift-csv CSV] [--title T] [--redact]`, THE SYSTEM SHALL write the page to FILE and print the headline sentence to stdout, exit 0.
